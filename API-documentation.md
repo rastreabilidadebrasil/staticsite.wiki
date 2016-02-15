@@ -34,7 +34,7 @@ We abide by the RFC2616 rules and recommendations, worth to quote is HTTP respon
 * 2xx: Success - The action was successfully received, understood, and accepted
 * 3xx: Redirection - Further action must be taken in order to complete the request
 * 4xx: Client Error - The request contains bad syntax or cannot be fulfilled
-* 5xx: Server Error - The server failed to fulfill an apparently valid request
+* 5xx: Server Error - The server failed to fullfill an apparently valid request
 
 **IMPLEMENTATION IMPORTANT INFORMATION**
 
@@ -58,26 +58,47 @@ If you receive a 4xx status code from a request it means one of the following:
 
 All the messages are going to be processed asynchronously, so it's a two phase processing:
 * *first stage* Message is send to the server and request has security and format validated, client receives a 200 response code with a TOKEN(string) meaning that the message was acknowledge with correct format and security settings (authentication & authorization) - **THE MESSAGE IS NOT PROCESSED AT THIS STAGE**  and will received a _pending_ status
-* *second stage* After the acknowledgement is sent to the client, the server will enque the message for business rules processing, this will validade all items (directly and indirectly involved - i.e. an Item inside of an aggregation directly affected) for existence, ownership, chronology and availability (see business rules).  Once the message is processed it's status is going to be properly updated (to success or error). Statuses should be monitored by subsequent calls to the event status service (see event status service) providing the received token 
+* *second stage* After the acknowledgement is sent to the client, the server will enque the message for business rules processing, this will validade all items (directly and indirectly involved - i.e. an Item inside of an aggregation directly affected) for existence, ownership, chronology and availability (see [business rules](#business-rules)).  Once the message is processed it's status is going to be properly updated (to success or error). Statuses should be monitored by subsequent calls to the event status service (see event status service) providing the received token 
 
-**IMPLEMENTATION IMPORTANT INFORMATION**
-
+**IMPLEMENTATION IMPORTANT INFORMATION:**
 Message ordering is *paramount* so messages with common items (i.e. messages have have at least one common item  directly or indirectly affected) should only be send after confirming that the previous message was correctly processed (both stages)
-Here is an example:
-
-An aggregation message and a quality retention message referring to the same aggregation should be send using the following flow:
+*Here is an example*: An aggregation message and a quality retention message referring to the same aggregation should be send using the following flow:
 
 1. send aggregation message
 2. receive proper acknowledgment that the aggregation message was sent (the token is the receipt)
 3. using the token received at the aggregation message perform another call to the event status service (see event status service) and check the event status 
 4. keep calling the status service (1 second delay between calls recommended) until the status changed from *pending* to success or error (see event status service)
-5. on an error situation you should acted accordingly (see user interaction for details), for instance:
-* message format: message format needs to be fixed
-* security: contact RB project manager to verify proper credentials
-* business rules: Immediately notify the system user about the problem
-If an error occur, regardless of the error, the flow should stop here no further messages that pertains to those items should be send and they should be enqueued.
-5. upon a successful status move over to the next step of the flow 
+5. on an error situation you should acted accordingly (see [user interaction](#user-interaction) for details), for instance:
+    * message format: message format needs to be fixed 
+    * security: contact RB project manager to verify proper credentials
+    * business rules: Immediately notify the system user about the problem. see [business rules](#business-rules)
+
+    If an error occur, regardless of the error, *the flow should stop here no further messages that pertains to those items should be send and they should be enqueued*.
+6. upon a successful status move over to the next step of the flow.
+7. send quality control retention message which referring to the same aggregation
+8. using the token received at the aggregation message perform another call to the event status service (see event status service) and check the event status 
+9. keep calling the status service (1 second delay between calls recommended) until the status changed from *pending* to success or error (see event status service)
+
+## Business Rules
+All send events are asynchronously processed accordingly to these business rules:
+* Existence (not applied for registration calls) - The item should be previously registered at RB
+* Ownership - The item should be in possession of the event caller, which means that the product should not have a checkout from the user company registered before. (Regarding registration messages the validation is slightly different: the item will be checked for duplication and that if the company has production rights for this GTIN number)
+* Chronology - The system is not going to accept messages that have timestamp that are less than the previously last accepted message timestamp, in other words, no event can have a date that is less that the last received and processed event
+* Availability - The system is not going to accept messages that have items that are not available (i.e. have been disposed - theft, destruction, quality retention or any other end of life event status)
 
 ## User Interaction
+**IMPLEMENTATION IMPORTANT INFORMATION:** Any business rule error should be *IMMEDIATELY* notified to the current system user. Business rules infringement are a regulation fault and you want to notified the system user (usually through the system GUI), for instance, if there is an ownership error for an specific aggregation you should tell the user to select another aggregation identifier because this aggregation was previously used and that will be a severe regulation fault to allow the user to continue using the faulty identifier. (aggregations identifiers do expire in a configurable time frame, if the aggregation identifier is expired it's not going to trigger ownership errors).
+
+## Client System requirements
+Minimum requirements for any client system to be approved by RB quality standards:
+* Have an audit trail of messages sent
+* Have reports of currently enqueued messages
+* Assure that messages are going to be processed in a orderly manner and that no sequence of messages with common items are going to be send without confirming the successful status of each one before send the next one.
+* Will IMMEDIATELY warn the user of a business rule violation
+
+
+
+ 
+
 
  
