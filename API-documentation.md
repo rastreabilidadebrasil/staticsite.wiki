@@ -1,4 +1,4 @@
-### Table of Contents
+# Table of Contents
 1. [Introduction](#introduction)
 2. [Communication Protocol](#communication-protocol)
 3. [Message Flow](#message-flow)
@@ -26,7 +26,7 @@ Below there is a brief explanation of the flow, but it's straight forward:
 
 ![Alt text](https://www.lucidchart.com/publicSegments/view/aefcf078-f3ef-447a-badb-629870ef3e6e/image.png "API validation flow")
 
-### Communication Protocol
+## Communication Protocol
 RB's API works under http (https://www.w3.org/Protocols/rfc2616/rfc2616-sec6.html) over SSL, meaning that all messages are encrypted with the server public key and can only be read by the server using it's private key. The key authenticity is guaranteed by the certification authority present in the certificate hierarchy.
 
 We abide by the RFC2616 rules and recommendations, worth to quote is HTTP response code:
@@ -35,5 +35,16 @@ We abide by the RFC2616 rules and recommendations, worth to quote is HTTP respon
 * 3xx: Redirection - Further action must be taken in order to complete the request
 * 4xx: Client Error - The request contains bad syntax or cannot be fulfilled
 * 5xx: Server Error - The server failed to fulfill an apparently valid request
+
+**IMPLEMENTATION IMPORTANT INFORMATION**
+#### 4xx responses
+If you receive a 4xx status code from a request it means one of the following:
+* bad JSON format
+* authentication Issue - Your authentication information is not valid
+* authorization Issue - Although you have successfully authenticated, you are trying to perform an action which you do not have the proper permission
+
+#### 5xx responses
+
+
   
-### Message Flow
+## Message Flow
