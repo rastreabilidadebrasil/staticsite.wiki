@@ -1,14 +1,9 @@
-# Table of Contents
-1. [Example](#example)
-2. [Example2](#example2)
-3. [Third Example](#third-example)
+### Table of Contents
+1. [Introduction](#Introduction)
+2. [Communication Protocol](#Communication-Protocol)
+3. [Message Flow](#Message-Flow)
 
-## Example
-## Example2
-## Third Example
-
-# Rastreabilidade Brasil
-<a id="intro" ></a>
+## Introduction
 This is the documentation site for R&B medical products track & trace proprietary API.
 Version 2.0 of the API is a revamped version and have plenty of new functionality under the hood.
 For this version all business rules are processed and applied asynchronously, so that means that in order to verify if the event was properly processed the consumer needs to query the validation services.
@@ -30,3 +25,19 @@ Below there is a brief explanation of the flow, but it's straight forward:
     ***Abusive validation calls for the with the same token or non existent tokens (many per second) will cause the consumer IP to be banned for an arbitrary number of minutes, so please make sure to comply with the one second delays between identical calls***
 
 ![Alt text](https://www.lucidchart.com/publicSegments/view/aefcf078-f3ef-447a-badb-629870ef3e6e/image.png "API validation flow")
+
+### Communication Protocol
+RB's API works under http (https://www.w3.org/Protocols/rfc2616/rfc2616-sec6.html) over SSL, meaning that all messages are encrypted with the server public key and can only be read by the server using it's private key. The key authenticity is guaranteed by the certification authority present in the certificate hierarchy.
+
+We abide by the RFC2616 rules and recommendations, worth to quote is HTTP response code:
+    - 1xx: Informational - Request received, continuing process
+      - 2xx: Success - The action was successfully received,
+        understood, and accepted
+      - 3xx: Redirection - Further action must be taken in order to
+        complete the request
+      - 4xx: Client Error - The request contains bad syntax or cannot
+        be fulfilled
+      - 5xx: Server Error - The server failed to fulfill an apparently
+        valid request
+  
+### Message Flow
