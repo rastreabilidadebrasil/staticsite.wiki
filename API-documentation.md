@@ -57,5 +57,7 @@ If you receive a 4xx status code from a request it means one of the following:
 ## Message Flow
 
 All the messages are going to be processed asynchronously, so it's a two phase processing:
-* *first stage* Message is send to the server and request has security and format validated, client receives a 200 response code meaning that the message was acknowledge with correct format and security settings (authentication & authorization) - **THE MESSAGE IS NOT PROCESSED AT THIS STAGE**  
-* *second stage* After the acknowledgement 
+* *first stage* Message is send to the server and request has security and format validated, client receives a 200 response code with a TOKEN(string) meaning that the message was acknowledge with correct format and security settings (authentication & authorization) - **THE MESSAGE IS NOT PROCESSED AT THIS STAGE**  and will received a _pending_ status
+* *second stage* After the acknowledgement is sent to the client, the server will enque the message for business rules processing, this will validade all items (directly and indirectly involved - i.e. an Item inside of an aggregation directly affected) for existence, ownership, chronology and availability (see rules).  Once the message is processed it's status is going to be properly updated (to success or error). Statuses should be monitored by subsequent calls to the event status service (see event status service) providing the received token 
+
+
