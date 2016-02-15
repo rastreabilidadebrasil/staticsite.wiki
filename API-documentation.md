@@ -1,7 +1,7 @@
 ### Table of Contents
-1. [Introduction](#Introduction)
-2. [Communication Protocol](#Communication-Protocol)
-3. [Message Flow](#Message Flow)
+1. [Introduction](#introduction)
+2. [Communication Protocol](#communication-protocol)
+3. [Message Flow](#message-flow)
 
 ## Introduction
 This is the documentation site for R&B medical products track & trace proprietary API.
