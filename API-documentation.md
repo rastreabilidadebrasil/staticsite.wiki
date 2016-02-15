@@ -37,14 +37,25 @@ We abide by the RFC2616 rules and recommendations, worth to quote is HTTP respon
 * 5xx: Server Error - The server failed to fulfill an apparently valid request
 
 **IMPLEMENTATION IMPORTANT INFORMATION**
+
+#### 2xx responses
+If the messages went through properly you are going to get a 200 code.
+
 #### 4xx responses
+*SHOULD NOT BE RETRIED WITHOUT THE PROPER CORRECTIONS*
+
 If you receive a 4xx status code from a request it means one of the following:
 * bad JSON format
 * authentication Issue - Your authentication information is not valid
 * authorization Issue - Although you have successfully authenticated, you are trying to perform an action which you do not have the proper permission
 
 #### 5xx responses
+*SHOULD ALWAYS BE RETRIED*
 
+5xx usually means a server availability issue, so you should keep trying to send the messages until they through.
 
-  
 ## Message Flow
+
+All the messages are going to be processed asynchronously, so it's a two phase processing:
+* *first stage* Message is send to the server and request has security and format validated, client receives a 200 response code meaning that the message was acknowledge with correct format and security settings (authentication & authorization) - **THE MESSAGE IS NOT PROCESSED AT THIS STAGE**  
+* *second stage* After the acknowledgement 
