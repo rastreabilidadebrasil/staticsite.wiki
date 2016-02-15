@@ -1,7 +1,7 @@
 ### Table of Contents
 1. [Introduction](#Introduction)
 2. [Communication Protocol](#Communication-Protocol)
-3. [Message Flow](#Message-Flow)
+3. [Message Flow](#Message Flow)
 
 ## Introduction
 This is the documentation site for R&B medical products track & trace proprietary API.
@@ -30,14 +30,10 @@ Below there is a brief explanation of the flow, but it's straight forward:
 RB's API works under http (https://www.w3.org/Protocols/rfc2616/rfc2616-sec6.html) over SSL, meaning that all messages are encrypted with the server public key and can only be read by the server using it's private key. The key authenticity is guaranteed by the certification authority present in the certificate hierarchy.
 
 We abide by the RFC2616 rules and recommendations, worth to quote is HTTP response code:
-    - 1xx: Informational - Request received, continuing process
-      - 2xx: Success - The action was successfully received,
-        understood, and accepted
-      - 3xx: Redirection - Further action must be taken in order to
-        complete the request
-      - 4xx: Client Error - The request contains bad syntax or cannot
-        be fulfilled
-      - 5xx: Server Error - The server failed to fulfill an apparently
-        valid request
+* 1xx: Informational - Request received, continuing process
+* 2xx: Success - The action was successfully received, understood, and accepted
+* 3xx: Redirection - Further action must be taken in order to complete the request
+* 4xx: Client Error - The request contains bad syntax or cannot be fulfilled
+* 5xx: Server Error - The server failed to fulfill an apparently valid request
   
 ### Message Flow
