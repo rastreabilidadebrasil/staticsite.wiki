@@ -61,10 +61,10 @@ If you receive a 4xx status code from a request it means one of the following:
 
 All the messages are going to be processed asynchronously, so it's a two phase processing:
 * *first stage* Message is send to the server and request has security and format validated, client receives a 200 response code with a TOKEN(string) meaning that the message was acknowledge with correct format and security settings (authentication & authorization) - **THE MESSAGE IS NOT PROCESSED AT THIS STAGE**  and will received a _pending_ status
-* *second stage* After the acknowledgement is sent to the client, the server will enque the message for business rules processing, this will validade all items (directly and indirectly involved - i.e. an Item inside of an aggregation directly affected) for existence, ownership, chronology and availability (see [business rules](#business-rules)).  Once the message is processed it's status is going to be properly updated (to success or error). Statuses should be monitored by subsequent calls to the event status service (see event status service) providing the received token 
+* *second stage* After the acknowledgement is sent to the client, the server will enqueued the message for business rules processing, this will validade all items (directly and indirectly involved - i.e. an Item inside of an aggregation directly affected) for existence, ownership, chronology and availability (see [business rules](#business-rules)).  Once the message is processed it's status is going to be properly updated (to success or error). Statuses should be monitored by subsequent calls to the event status service (see event status service) providing the received token 
 
 **IMPLEMENTATION IMPORTANT INFORMATION:**
-Message ordering is *paramount* so messages with common items (i.e. messages have have at least one common item  directly or indirectly affected) should only be send after confirming that the previous message was correctly processed (both stages)
+Message ordering is *paramount* so messages with common items (i.e. messages have at least one common item  directly or indirectly affected) should only be send after confirming that the previous message was correctly processed (both stages)
 *Here is an example*: An aggregation message and a quality retention message referring to the same aggregation should be send using the following flow:
 
 1. send aggregation message
