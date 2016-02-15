@@ -2,6 +2,9 @@
 1. [Introduction](#introduction)
 2. [Communication Protocol](#communication-protocol)
 3. [Message Flow](#message-flow)
+4. [Business Rules](#business-rules)
+5. [User Interaction](#user-interaction)
+6. [Client System requirements](#client-system-requirements)
 
 ## Introduction
 This is the documentation site for R&B medical products track & trace proprietary API.
@@ -95,7 +98,8 @@ Minimum requirements for any client system to be approved by RB quality standard
 * Have reports of currently enqueued messages
 * Assure that messages are going to be processed in a orderly manner and that no sequence of messages with common items are going to be send without confirming the successful status of each one before send the next one.
 * Will IMMEDIATELY warn the user of a business rule violation
-
+* Will have the proper queue controls to guarantee that in case of server or connectivity issues the messages are going to be properly queued and are going to be send accordingly the common item order rules mentioned above (if an item is present at more then a message the system needs to guarantee that messages are going be send in order and that they will be successfully processed before send the next one)
+* Will IMMEDIATELY warn the user that there is a communication issue (server or connectivity) so the user can take the proper actions
 
 
  
