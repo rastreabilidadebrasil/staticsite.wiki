@@ -102,12 +102,15 @@ Minimum requirements for any client system to be approved by RB quality standard
 
 ### Message Header specification 
 All api messages should have the following header fields
-*Company-Id: the company identification number provided by RB
-*Login: the username 
-*Auth-Token: the authentication token provided by RB or through the login process
-*ClientSideToken - UUID -  a UUID is represented by 32 lowercase hexadecimal digits, displayed in five groups separated by hyphens, in the form 8-4-4-4-12 for a total of 36 characters (32 alphanumeric characters and four hyphens).
+* Company-Id: the company identification number provided by RB
+* Login: the username 
+* Auth-Token: the authentication token provided by RB or through the login process
+* ClientSideToken - UUID -  a UUID is represented by 32 lowercase hexadecimal digits, displayed in five groups separated by hyphens, in the form 8-4-4-4-12 for a total of 36 characters (32 alphanumeric characters and four hyphens).
 
 ### single medical item registration message
+* url: */rest/2/event/medical_item/registration*
+* http method: *POST*
+
 
 ####message body:
 * trackableItem
@@ -138,6 +141,10 @@ All api messages should have the following header fields
 
 
 ### batch medical item registration message
+* url: */rest/2/event/medical_item/registration/batch*
+* http method: *POST*
+
+
 #### message body
 * gtin - _mandatory_ - up to 14 digits
 * anvisaNumber - _mandatory_ - 13 numeric elements
@@ -165,8 +172,8 @@ All api messages should have the following header fields
 
 ### aggregation message
 create or update an aggregation with previously registered items
-*url: */rest/1/event/aggregate*
-*http method: *POST*
+* url: */rest/1/event/aggregate* 
+* http method: *POST*
 
 #### message body
 * parentId - _mandatory_ - up to 64 alpha numeric - group identifier to be registered
@@ -195,8 +202,8 @@ create or update an aggregation with previously registered items
 
 ### register and aggregate message
 Create an aggregation and register its items in a single message
-*url: */rest/1/event/registeraggregate*
-*http method: *POST*
+* url: */rest/1/event/registeraggregate*
+* http method: *POST*
 
 #### message body
 * parentId - _mandatory_ - up to 64 alpha numeric - group identifier to be registered
@@ -231,9 +238,9 @@ Create an aggregation and register its items in a single message
 ```
 
 ### transference message (checkout or checkin)
+* url: */rest/2/event/change_state/batch*
+* http method: *POST*
 
-*url: */rest/2/event/change_state/batch*
-*http method: *POST*
 #### message body
 * code - _mandatory_ - The event code - should be one of the listed below:
     * 3001 sale checkin (recebimento de compra)
@@ -301,8 +308,9 @@ Create an aggregation and register its items in a single message
 }
 ```
 ### end of life message (quality retention, destruction, etc.. )
-*url: */rest/2/event/change_state/batch*
-*http method: *POST*
+
+* url: */rest/2/event/change_state/batch*
+* http method: *POST*
 
 
 #### message body
@@ -337,8 +345,8 @@ Create an aggregation and register its items in a single message
 ```
 
 ### status service
-*url: */rest/2/eventstatus/{clientSideToken}*
-*http method: *GET*
+* url: */rest/2/eventstatus/{clientSideToken}*
+* http method: *GET*
 
 
 #### Message response on success
