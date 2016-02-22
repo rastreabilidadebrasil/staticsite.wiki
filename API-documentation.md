@@ -334,7 +334,7 @@ Create an aggregation and register its items in a single message
 #### message example
 ```json
 {
-"code":4001,
+"code":1017,
 "trackableItemIds":["003443400434343","00737433494342"],
 "timestamp":1604828336,
 "timezoneOffset":-3,
