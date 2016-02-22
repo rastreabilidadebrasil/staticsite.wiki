@@ -6,6 +6,7 @@
 5. [Business Rules](#business-rules)
 6. [User Interaction](#user-interaction)
 7. [API Consumer System requirements](#api-consumer-system-requirements)
+8. [API SERVICES](#api-services)
 
 ## Introduction
 This is the documentation site for R&B medical products track & trace proprietary API.
@@ -88,35 +89,79 @@ Minimum requirements for any client system to be approved by RB quality standard
 * Will have the proper queue controls to guarantee that in case of server or connectivity issues the messages are going to be properly queued and are going to be send accordingly the common item order rules mentioned above (if an item is present at more then a message the system needs to guarantee that messages are going be send in order and that they will be successfully processed before send the next one)
 * Will IMMEDIATELY warn the user that there is a communication issue (server or connectivity) so the user can take the proper actions
 
-## API SERVICES
+##API SERVICES
 
-### medical item registration message - single
+### single medical item registration message
 
 ####message body:
+* clientSideToken - UUID -  a UUID is represented by 32 lowercase hexadecimal digits, displayed in five groups separated by hyphens, in the form 8-4-4-4-12 for a total of 36 characters (32 alphanumeric characters and four hyphens).
 * trackableItem
   * gtin - _mandatory_ - up to 14 digits
-  * anvisaNumber - _mandatory_ - up to 20 alpha numeric elements
-  * serialNumber - _mandatory_ - up to 20 alpha numeric elements
+  * anvisaNumber - _mandatory_ - 13 numeric elements
+  * serialNumber - _mandatory_ - 13 numeric elements
   * batchCode - _mandatory_ - up to 32 alpha numeric elements
   * expirationDate - _mandatory_ -  DDMMYY format
 * clientUserInfo - _optional_ - up to 256 alpha numeric - should be used as an _"open"_ field, intended for security related information
 * timestamp - _mandatory_ - Unix Timestamp in seconds
 * timezoneOffset - _mandatory_ - signed integer
+####Message body example
+```json
+            {
+            "clientSideToken":"123e4567-e89b-12d3-a456-426655440000",
+            "gtin":"12345678901234",
+            "anvisaNumber":"1234567890123",
+            "batchCode":"AHF74634",
+            "expirationDate":"161014",
+            "serialNumbers":["0123987654321","0123987654322","0123987654323"],
+            "clientUserInfo":"line operator 1",
+            "timestamp":1404836728,
+            "timezoneOffset": -3,
+            "info":"open information"
+            }
+```
 
-### medical item registration message- batch
+
+### batch medical item registration message
 #### message body
+* clientSideToken - UUID -  a UUID is represented by 32 lowercase hexadecimal digits, displayed in five groups separated by hyphens, in the form 8-4-4-4-12 for a total of 36 characters (32 alphanumeric characters and four hyphens).
 * gtin - _mandatory_ - up to 14 digits
-* anvisaNumber - _mandatory_ - up to 20 alpha numeric elements
-* serialNumbers - _mandatory_ - **ARRAY** of up to 20 alpha numeric elements (up to 500)
+* anvisaNumber - _mandatory_ - 13 numeric elements
+* serialNumbers - _mandatory_ - **ARRAY** of 13 numeric elements (up to 500)
 * batchNumber - _mandatory_ - up to 32 alpha numeric elements
 * expirationDate - _mandatory_ -  DDMMYY format
 * clientUserInfo - _optional_ - up to 256 alpha numeric - should be used as an _"open"_ field, intended for security related information
 * timestamp - _mandatory_ - Unix Timestamp
 * timezoneOffset - _mandatory_ - signed integer
+
 ### aggregation message
 create or update an aggregation with previously registered items
+#### message body
+
+* clientSideToken - UUID -  a UUID is represented by 32 lowercase hexadecimal digits, displayed in five groups separated by hyphens, in the form 8-4-4-4-12 for a total of 36 characters (32 alphanumeric characters and four hyphens).
+* parentId - _mandatory_ - up to 64 alpha numeric - group identifier to be registered
+* childrenIds - _mandatory_ -  ARRAY of trackableItemId (IUMs or other aggregations)
+* volumeTypeCode - _mandatory_ - Integer (100=Pallet || 200= Bundle || 300= Case || 400= Package || 500= Virtual)
+* clientUserInfo - _optional_ - up to 256 alpha numeric - should be used as an _"open"_ field, intended for security related information
+* timestamp - _mandatory_ - Unix epoch time
+* timezoneOffset - _mandatory_ - signed integer
+
 ### register and aggregate message
-register items and create and aggregation in a single message 
+Create an aggregation and register its items in a single message
+#### message body
+* clientSideToken - UUID -  a UUID is represented by 32 lowercase hexadecimal digits, displayed in five groups separated by hyphens, in the form 8-4-4-4-12 for a total of 36 characters (32 alphanumeric characters and four hyphens).
+* parentId - _mandatory_ - up to 64 alpha numeric - group identifier to be registered
+* items:
+    * gtin - _mandatory_ - up to 14 digits
+    * anvisaNumber - _mandatory_ - 13 numeric elements
+    * serialNumbers - _mandatory_ - **ARRAY** of 13 numeric elements (up to 500)
+    * batchNumber - _mandatory_ - up to 32 alpha numeric elements
+    * expirationDate - _mandatory_ -  DDMMYY format
+* volumeTypeCode - _mandatory_ - Integer (100=Pallet || 200= Bundle || 300= Case || 400= Package || 500= Virtual)
+* clientUserInfo - _optional_ - up to 256 alpha numeric - should be used as an _"open"_ field, intended for security related information
+* timestamp - _mandatory_ - Unix epoch time
+* timezoneOffset - _mandatory_ - signed integer
+
+
 ### transference message (checkout or checking) 
 ### end of life message (quality retention, destruction, etc.. )
 ### status service
