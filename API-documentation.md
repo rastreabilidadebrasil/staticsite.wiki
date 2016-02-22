@@ -101,23 +101,25 @@ Minimum requirements for any client system to be approved by RB quality standard
   * serialNumber - _mandatory_ - 13 numeric elements
   * batchCode - _mandatory_ - up to 32 alpha numeric elements
   * expirationDate - _mandatory_ -  DDMMYY format
-* clientUserInfo - _optional_ - up to 256 alpha numeric - should be used as an _"open"_ field, intended for security related information
+* info - _optional_ - up to 256 alpha numeric - should be used as an _"open"_ field, intended for security related information
 * timestamp - _mandatory_ - Unix Timestamp in seconds
 * timezoneOffset - _mandatory_ - signed integer
-####Message body example
+
+####message body example
 ```json
-            {
-            "clientSideToken":"123e4567-e89b-12d3-a456-426655440000",
-            "gtin":"12345678901234",
-            "anvisaNumber":"1234567890123",
-            "batchCode":"AHF74634",
-            "expirationDate":"161014",
-            "serialNumbers":["0123987654321","0123987654322","0123987654323"],
-            "clientUserInfo":"line operator 1",
-            "timestamp":1404836728,
-            "timezoneOffset": -3,
-            "info":"open information"
-            }
+{
+"clientSideToken":"123e4567-e89b-12d3-a456-426655440000",
+"trackableItem":{
+    "gtin":"12345678901234",
+    "anvisaNumber":"1234567890123",
+    "serialNumber":"1234567890123",
+    "batchCode":"AAAAAA",
+    "expirationDate":"1014"
+},
+"info":"this is an example",
+"timestamp":1404828334,
+"timezoneOffset":-3
+}
 ```
 
 
@@ -129,9 +131,25 @@ Minimum requirements for any client system to be approved by RB quality standard
 * serialNumbers - _mandatory_ - **ARRAY** of 13 numeric elements (up to 500)
 * batchNumber - _mandatory_ - up to 32 alpha numeric elements
 * expirationDate - _mandatory_ -  DDMMYY format
-* clientUserInfo - _optional_ - up to 256 alpha numeric - should be used as an _"open"_ field, intended for security related information
+* info - _optional_ - up to 256 alpha numeric - should be used as an _"open"_ field, intended for security related information
 * timestamp - _mandatory_ - Unix Timestamp
 * timezoneOffset - _mandatory_ - signed integer
+
+####message body example
+```json
+{
+"clientSideToken":"123e4567-e89b-12d3-a456-426655440000",
+"gtin":"12345678901234",
+"anvisaNumber":"1234567890123",
+"batchCode":"AHF74634",
+"expirationDate":"161014",
+"serialNumbers":["0123987654321","0123987654322","0123987654323"],
+"clientUserInfo":"line operator 1",
+"timestamp":1404836728,
+"timezoneOffset": -3,
+"info":"this is an example",
+}
+```
 
 ### aggregation message
 create or update an aggregation with previously registered items
@@ -144,6 +162,24 @@ create or update an aggregation with previously registered items
 * clientUserInfo - _optional_ - up to 256 alpha numeric - should be used as an _"open"_ field, intended for security related information
 * timestamp - _mandatory_ - Unix epoch time
 * timezoneOffset - _mandatory_ - signed integer
+
+####message body example
+```json
+{
+"clientSideToken":"123e4567-e89b-12d3-a456-426655440000",
+"parentId":"543439074309988965",
+"childrenIds":
+    [
+    "987654321012301239876543221014AHF74634",
+    "987654321012301239876543231014AHF74634"
+    ],
+"volumeTypeCode":300,    
+"info":"pallet operator",
+"originId":1,
+"timestamp":1415642847,
+"timezoneOffset": -3
+}
+```
 
 ### register and aggregate message
 Create an aggregation and register its items in a single message
@@ -161,9 +197,128 @@ Create an aggregation and register its items in a single message
 * timestamp - _mandatory_ - Unix epoch time
 * timezoneOffset - _mandatory_ - signed integer
 
+####message body example
+```json
+{
+"clientSideToken": "123e4567-e89b-12d3-a456-426655440000",
+"parentId": "543439074309988965",
+"items": {
+      "gtin": "12345678901234",
+      "anvisaNumber": "1234567890123",
+      "batchCode": "AHF74634",
+      "expirationDate": "161014",
+      "serialNumbers": ["0123987654321", "0123987654322", "0123987654323"],
+},
+"volumeTypeCode": 300,
+"info": "pallet operator",
+"originId": 1,
+"timestamp": 1415642847,
+"timezoneOffset": -3
+}
+```
 
-### transference message (checkout or checking) 
+### transference message (checkout or checking)
+
+#### message body
+* clientSideToken - UUID -  a UUID is represented by 32 lowercase hexadecimal digits, displayed in five groups separated by hyphens, in the form 8-4-4-4-12 for a total of 36 characters (32 alphanumeric characters and four hyphens).
+* code - _mandatory_ - The event code - should be one of the listed below:
+    * 3001 sale checkin (recebimento de compra)
+    * 3002 transfer checkin (recebimento de transferencia)
+    * 3003 donation checkin (recebimento em doação)
+    * 3004 devolution checkin (recebimento em devolução)
+    * 3005 recall checkin (recebimento em recolhimento) 
+    * 3006 free sample checkin (recebimento de amostra gratis)
+    * 4001 sale checkout (entrega de venda)
+    * 4002 transfer checkout (entrega de transferencia) 
+    * 4003 donation checkout (entrega de doação)
+    * 4004 devolution checkout (entrega de devolução)
+    * 4005 recall checkout (entrega de recolhimento)
+    * 4006 free sample checkout (entrega de amostra gratis) 
+    * 8000 importation
+* trackableItemId - _mandatory_ - up to 64 alpha numeric **IMPORTANT** COULD BE EITHER AN IUM (unique medical identifier) OR AN AGGREGATION_ID/GROUP_ID (registered previously through the aggregation service)
+* info - _optional_ - up to 1024 alpha numeric - To be used for events that need further detail (i.e. to which physician the giveaway/sample was given to or why the aggregation shipment was disabled)
+* timestamp - _mandatory_  Unix epoch time IN SECONDS (NOT milliseconds)
+* timezoneOffset - _mandatory_  signed integer
+* toUniversalCompanyId - _mandatory_   up to 32 characters - An identifier representing the destination company
+* toCpRegType - _mandatory_  integer - Fiscal information of Destination company identifier type:  (1=CNPJ || 2=CPF || 3=CNES || 4=RP || 5=CRM)
+* toFiscalCpId - _mandatory_   up to 32 characters - An identifier representing the destination company
+* toFiscalRegType _mandatory_  integer - Destination company identifier type:  (1=CNPJ || 2=CPF || 3=CNES || 4=RP || 5=CRM)
+* byUniversalCompanyId - _mandatory_ (for all 3000s or 4000s codes) - An identifier representing the transportation company
+* byCpRegType _mandatory_ (for all 3000s or 4000s codes)  integer - transportation company identifier type:  (1=CNPJ || 2=CPF || 3=CNES || 4=RP || 5=CRM)
+* fromUniversalCompanyId - _mandatory_ (for all 3000s or 4000s codes) - An identifier representing the origin company 
+* fromCpRegType _mandatory_ (for all 3000s or 4000s codes)  integer - origin company identifier type:  (1=CNPJ || 2=CPF || 3=CNES || 4=RP || 5=CRM)
+* fromFiscalCpId- _mandatory_   up to 32 characters - An identifier representing the destination company
+* fromFiscalRegType - _mandatory_  integer - Source company identifier type:  (1=CNPJ || 2=CPF || 3=CNES || 4=RP || 5=CRM)
+* latitude - _optional_  float number - latitude of the event happened if not provided the user default latitude will be used
+* longitude - _optional_  float number - longitude of the event happened if not provided the user default latitude will be used
+* docs - _mandatory_ an array of document objects - must have at least one nota fiscal document!
+    * document object:
+        * type 
+            * NF    NOTA FISCAL 
+            * PO    ORDEM DE COMPRA
+            * BOL    BILL OF LANDING
+            * INV    INVOICE
+            * RMA    RETURN MERCHANDISE AUTHORIZATION
+            * PDG    PEDIGREE
+            * DAV    DESPATCH ADVICE
+            * RAV    RECEIVING ADVICE            
+        * id - document identification number/code
+
+#### message body example
+```json
+{
+"clientSideToken": "123e4567-e89b-12d3-a456-426655440000",
+"code":4001,
+"trackableItemId":"003443400434343",
+"timestamp":1604828336,
+"timezoneOffset":-3,
+"docs": [{"type": "PO", "id": "36374343"}, {"type": "NF", "id": "89223.2323"}],
+"latitude":-22.9033175,
+"longitude":-43.177173599999996,
+"toUniversalCompanyId":"00000000000000",
+"toCpRegType":1,
+"toFiscalCpId":"00000000000000",
+"toFiscalRegType":1,
+"fromUniversalCompanyId":"00000000000000",
+"fromCpRegType":1,
+"fromFiscalCpId":"00000000000000",
+"fromFiscalRegType":1,
+"byUniversalCompanyId":"89281688000139",
+"byCpRegType":1
+}
+```
 ### end of life message (quality retention, destruction, etc.. )
+
+#### message body
+* code - _mandatory_ - The event code - should be one of the listed below:
+    * 1017 Quality
+    * 1019 Retention
+    * 5001 dispensation 
+    * 5001 dispensation 
+    * 5002 baixa(?)
+    * 5003 misplacement
+    * 5004 loss
+    * 5005 discard
+    * 5005 Insurance Occurrence
+* trackableItemIds - _mandatory_ - ARRAY OF ITEMS up to 64 alpha numeric **IMPORTANT** COULD BE EITHER AN IUM (unique medical identifier) OR AN AGGREGATION_ID/GROUP_ID (registered previously through the aggregation service)
+* info - _optional_ - up to 1024 alpha numeric - To be used for events that need further detail (i.e. to which physician the giveaway/sample was given to or why the aggregation shipment was disabled)
+* timestamp - _mandatory_  Unix epoch time IN SECONDS (NOT milliseconds)
+* timezoneOffset - _mandatory_  signed integer
+* latitude - _optional_  float number - latitude of the event happened if not provided the user default latitude will be used
+* longitude - _optional_  float number - longitude of the event happened if not provided the user default latitude will be used
+
+#### message example
+```json
+{
+"code":4001,
+"trackableItemIds":["003443400434343","00737433494342"],
+"timestamp":1604828336,
+"timezoneOffset":-3,
+"docs": [{"type": "PO", "id": "36374343"}, {"type": "NF", "id": "89223.2323"}],
+"latitude":-22.9033175,
+"longitude":-43.177173599999996,
+}
+```
 ### status service
  
 
