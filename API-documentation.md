@@ -9,7 +9,13 @@
 8. [API SERVICES](#api-services)
     1. [Message Header specification](#message-header-specification)
     2. [single medical item registration message](#single-medical-item-registration-message)
-    3. [single medical item registration message](#single-medical-item-registration-message)
+    3. [batch medical item registration message](#batch-medical-item-registration-message)
+    4. [aggregation message](#aggregation-message)
+    5. [register and aggregate message](#register-and-aggregate-message)
+    6. [transference message](#transference-message)
+    7. [end of life message](#end-of-life-message)
+    8. [status service](#status-service)
+
 
 ## Introduction
 This is the documentation site for R&B medical products track & trace proprietary API.
@@ -57,7 +63,7 @@ There are ready to go implementations of UUID for all known programming language
 
 ## Message Flow and Asynchronous process verification
 In the advent of a timeout or a connection failure you need to verify if your message was properly processed or not before sending another message to the system.
-Usually chances are that your message were received by our system before the timeout or the connection to break. So the first step would be to check (see status check service) using your client-side-token if the message was received and if it was processed without errors before sending any other message (under the risk of breaking the sacred rule of messaging ordering)
+Usually chances are that your message were received by our system before the timeout or the connection to break. So the first step would be to check (see [status check service](#status-service)) using your client-side-token if the message was received and if it was processed without errors before sending any other message (under the risk of breaking the sacred rule of messaging ordering)
 
 **IMPLEMENTATION IMPORTANT INFORMATION:**
 Message ordering is *paramount* so messages with common items (i.e. messages have at least one common item  directly or indirectly affected) should only be send after confirming that the previous message was processed without errors
@@ -66,7 +72,7 @@ Message ordering is *paramount* so messages with common items (i.e. messages hav
 1. generate Client Side Token (UUID_1)
 2. send aggregation message with UUID_1
 3. while waiting for the aggregation message response the connection was dropped
-4. call the status service using the UUID_1 token
+4. call the [status service](#status-service) using the UUID_1 token
 5. assuming that the status service response was that the aggregation message was processed without errors
 6. generate another Client Side Token (UUID_2) - have to be generated for every single message and cannot be reused
 7. send a quality retention message referring to the previously created (and confirmed) aggregation
@@ -224,7 +230,7 @@ Create an aggregation and register its items in a single message
 }
 ```
 
-### transference message (checkout or checking)
+### transference message (checkout or checkin)
 
 *url: */rest/2/event/change_state/batch*
 *http method: *POST*
