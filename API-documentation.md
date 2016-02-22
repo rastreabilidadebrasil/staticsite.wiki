@@ -7,6 +7,9 @@
 6. [User Interaction](#user-interaction)
 7. [API Consumer System requirements](#api-consumer-system-requirements)
 8. [API SERVICES](#api-services)
+    1. [Message Header specification](#message-header-specification)
+    2. [single medical item registration message](#single-medical-item-registration-message)
+    3. [single medical item registration message](#single-medical-item-registration-message)
 
 ## Introduction
 This is the documentation site for R&B medical products track & trace proprietary API.
@@ -91,10 +94,16 @@ Minimum requirements for any client system to be approved by RB quality standard
 
 ##API SERVICES
 
+### Message Header specification 
+All api messages should have the following header fields
+*Company-Id: the company identification number provided by RB
+*Login: the username 
+*Auth-Token: the authentication token provided by RB or through the login process
+*ClientSideToken - UUID -  a UUID is represented by 32 lowercase hexadecimal digits, displayed in five groups separated by hyphens, in the form 8-4-4-4-12 for a total of 36 characters (32 alphanumeric characters and four hyphens).
+
 ### single medical item registration message
 
 ####message body:
-* clientSideToken - UUID -  a UUID is represented by 32 lowercase hexadecimal digits, displayed in five groups separated by hyphens, in the form 8-4-4-4-12 for a total of 36 characters (32 alphanumeric characters and four hyphens).
 * trackableItem
   * gtin - _mandatory_ - up to 14 digits
   * anvisaNumber - _mandatory_ - 13 numeric elements
@@ -108,7 +117,6 @@ Minimum requirements for any client system to be approved by RB quality standard
 ####message body example
 ```json
 {
-"clientSideToken":"123e4567-e89b-12d3-a456-426655440000",
 "trackableItem":{
     "gtin":"12345678901234",
     "anvisaNumber":"1234567890123",
@@ -125,7 +133,6 @@ Minimum requirements for any client system to be approved by RB quality standard
 
 ### batch medical item registration message
 #### message body
-* clientSideToken - UUID -  a UUID is represented by 32 lowercase hexadecimal digits, displayed in five groups separated by hyphens, in the form 8-4-4-4-12 for a total of 36 characters (32 alphanumeric characters and four hyphens).
 * gtin - _mandatory_ - up to 14 digits
 * anvisaNumber - _mandatory_ - 13 numeric elements
 * serialNumbers - _mandatory_ - **ARRAY** of 13 numeric elements (up to 500)
@@ -138,7 +145,6 @@ Minimum requirements for any client system to be approved by RB quality standard
 ####message body example
 ```json
 {
-"clientSideToken":"123e4567-e89b-12d3-a456-426655440000",
 "gtin":"12345678901234",
 "anvisaNumber":"1234567890123",
 "batchCode":"AHF74634",
@@ -153,20 +159,20 @@ Minimum requirements for any client system to be approved by RB quality standard
 
 ### aggregation message
 create or update an aggregation with previously registered items
-#### message body
+*url: */rest/1/event/aggregate*
+*http method: *POST*
 
-* clientSideToken - UUID -  a UUID is represented by 32 lowercase hexadecimal digits, displayed in five groups separated by hyphens, in the form 8-4-4-4-12 for a total of 36 characters (32 alphanumeric characters and four hyphens).
+#### message body
 * parentId - _mandatory_ - up to 64 alpha numeric - group identifier to be registered
 * childrenIds - _mandatory_ -  ARRAY of trackableItemId (IUMs or other aggregations)
 * volumeTypeCode - _mandatory_ - Integer (100=Pallet || 200= Bundle || 300= Case || 400= Package || 500= Virtual)
-* clientUserInfo - _optional_ - up to 256 alpha numeric - should be used as an _"open"_ field, intended for security related information
+* info - _optional_ - up to 256 alpha numeric - should be used as an _"open"_ field, intended for security related information
 * timestamp - _mandatory_ - Unix epoch time
 * timezoneOffset - _mandatory_ - signed integer
 
 ####message body example
 ```json
 {
-"clientSideToken":"123e4567-e89b-12d3-a456-426655440000",
 "parentId":"543439074309988965",
 "childrenIds":
     [
@@ -183,8 +189,10 @@ create or update an aggregation with previously registered items
 
 ### register and aggregate message
 Create an aggregation and register its items in a single message
+*url: */rest/1/event/registeraggregate*
+*http method: *POST*
+
 #### message body
-* clientSideToken - UUID -  a UUID is represented by 32 lowercase hexadecimal digits, displayed in five groups separated by hyphens, in the form 8-4-4-4-12 for a total of 36 characters (32 alphanumeric characters and four hyphens).
 * parentId - _mandatory_ - up to 64 alpha numeric - group identifier to be registered
 * items:
     * gtin - _mandatory_ - up to 14 digits
@@ -200,7 +208,6 @@ Create an aggregation and register its items in a single message
 ####message body example
 ```json
 {
-"clientSideToken": "123e4567-e89b-12d3-a456-426655440000",
 "parentId": "543439074309988965",
 "items": {
       "gtin": "12345678901234",
@@ -219,8 +226,9 @@ Create an aggregation and register its items in a single message
 
 ### transference message (checkout or checking)
 
+*url: */rest/2/event/change_state/batch*
+*http method: *POST*
 #### message body
-* clientSideToken - UUID -  a UUID is represented by 32 lowercase hexadecimal digits, displayed in five groups separated by hyphens, in the form 8-4-4-4-12 for a total of 36 characters (32 alphanumeric characters and four hyphens).
 * code - _mandatory_ - The event code - should be one of the listed below:
     * 3001 sale checkin (recebimento de compra)
     * 3002 transfer checkin (recebimento de transferencia)
@@ -267,7 +275,6 @@ Create an aggregation and register its items in a single message
 #### message body example
 ```json
 {
-"clientSideToken": "123e4567-e89b-12d3-a456-426655440000",
 "code":4001,
 "trackableItemId":"003443400434343",
 "timestamp":1604828336,
@@ -288,6 +295,9 @@ Create an aggregation and register its items in a single message
 }
 ```
 ### end of life message (quality retention, destruction, etc.. )
+*url: */rest/2/event/change_state/batch*
+*http method: *POST*
+
 
 #### message body
 * code - _mandatory_ - The event code - should be one of the listed below:
@@ -319,8 +329,38 @@ Create an aggregation and register its items in a single message
 "longitude":-43.177173599999996,
 }
 ```
+
 ### status service
- 
+*url: */rest/2/eventstatus/{clientSideToken}*
+*http method: *GET*
 
 
+#### Message response on success
+{
+  "status": {
+    "code":200
+  }
+}
+```
+#### Message response on error
+```json
+{
+  "status": {
+    "code": 400,
+    "errors": [{
+      "code": 7003,
+      "message": "CHRONOLOGY_ERROR",
+      "items": [
+        "1000000000001144543395824901014H2Z8ZV66"
+      ]
+    }, {
+      "code": 7004,
+      "message": "POSSESSION_ERROR",
+      "items": [
+        "1000000000001144543395824901014H2Z8ZV66"
+      ]
+    }]
+  }
+}
+```
  
