@@ -346,7 +346,7 @@ Create an aggregation and register its items in a single message
 ```
 
 ### cancel event
-* url: *rest/2/event/cancel*
+* url: */rest/2/event/cancel*
 * http method: *POST*
 
 ### message body
