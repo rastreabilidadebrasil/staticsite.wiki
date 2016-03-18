@@ -351,7 +351,7 @@ Create an aggregation and register its items in a single message
 
 ### message body
 
-* eventId - _mandatory_ - event identification previously registered, except registration and cancel.
+* eventId - _mandatory_ - event identification previously registered, except registration and cancellation, that is the token received upon message completion.
 * clientUserInfo - _optional_ - up to 256 alpha numeric - should be used as an _"open"_ field, intended for security related information
 * info - _optional_ - up to 1024 alpha numeric - To be used for events that need further detail (i.e. to which physician the giveaway/sample was given to or why the aggregation shipment was disabled)
 * timestamp - _mandatory_  Unix epoch time IN SECONDS (NOT milliseconds)
