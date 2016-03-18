@@ -14,7 +14,8 @@
     5. [register and aggregate message](#register-and-aggregate-message)
     6. [transference message](#transference-message)
     7. [end of life message](#end-of-life-message)
-    8. [status service](#status-service)
+    8. [cancel event](#cancel-event)
+    9. [status service](#status-service)
 
 
 ## Introduction
@@ -341,6 +342,29 @@ Create an aggregation and register its items in a single message
 "docs": [{"type": "PO", "id": "36374343"}, {"type": "NF", "id": "89223.2323"}],
 "latitude":-22.9033175,
 "longitude":-43.177173599999996,
+}
+```
+
+### cancel event
+* url: *rest/2/event/cancel*
+* http method: *POST*
+
+### message body
+
+* eventId - _mandatory_ - event identification previously registered, except registration and cancel.
+* clientUserInfo - _optional_ - up to 256 alpha numeric - should be used as an _"open"_ field, intended for security related information
+* info - _optional_ - up to 1024 alpha numeric - To be used for events that need further detail (i.e. to which physician the giveaway/sample was given to or why the aggregation shipment was disabled)
+* timestamp - _mandatory_  Unix epoch time IN SECONDS (NOT milliseconds)
+* timezoneOffset - _mandatory_  signed integer
+
+#### message example
+```json
+{
+"eventId":"000O3J2IA0FA",
+"clientUserInfo":"wrong checkout registered",
+"info": "pallet detail 123"
+"timestamp":1604828336,
+"timezoneOffset":-3,
 }
 ```
 
