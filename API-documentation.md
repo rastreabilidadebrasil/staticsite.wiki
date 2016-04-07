@@ -262,15 +262,15 @@ Create an aggregation and register its items in a single message
 * timestamp - _mandatory_  Unix epoch time IN SECONDS (NOT milliseconds)
 * timezoneOffset - _mandatory_  signed integer
 * toUniversalCompanyId - _mandatory_   up to 32 characters - An identifier representing the destination company
-* toCpRegType - _mandatory_  integer - Fiscal information of Destination company identifier type:  (1=CNPJ || 2=CPF || 3=CNES || 4=RP || 5=CRM)
+* toCpRegType - _mandatory_  integer - Fiscal information of Destination company identifier type:  (1=CNPJ || 2=CPF || 3=CNES || 4=RP || 5=CRM || 6=SGLN || 7=RN)
 * toFiscalCpId - _mandatory_   up to 32 characters - An identifier representing the destination company
-* toFiscalRegType _mandatory_  integer - Destination company identifier type:  (1=CNPJ || 2=CPF || 3=CNES || 4=RP || 5=CRM)
+* toFiscalRegType _mandatory_  integer - Destination company identifier type:  (1=CNPJ || 2=CPF || 3=CNES || 4=RP || 5=CRM || 6=SGLN || 7=RN)
 * byUniversalCompanyId - _mandatory_ (for all 3000s or 4000s codes) - An identifier representing the transportation company
-* byCpRegType _mandatory_ (for all 3000s or 4000s codes)  integer - transportation company identifier type:  (1=CNPJ || 2=CPF || 3=CNES || 4=RP || 5=CRM)
+* byCpRegType _mandatory_ (for all 3000s or 4000s codes)  integer - transportation company identifier type:  (1=CNPJ || 2=CPF || 3=CNES || 4=RP || 5=CRM || 6=SGLN || 7=RN)
 * fromUniversalCompanyId - _mandatory_ (for all 3000s or 4000s codes) - An identifier representing the origin company 
-* fromCpRegType _mandatory_ (for all 3000s or 4000s codes)  integer - origin company identifier type:  (1=CNPJ || 2=CPF || 3=CNES || 4=RP || 5=CRM)
+* fromCpRegType _mandatory_ (for all 3000s or 4000s codes)  integer - origin company identifier type:  (1=CNPJ || 2=CPF || 3=CNES || 4=RP || 5=CRM || 6=SGLN || 7=RN)
 * fromFiscalCpId- _mandatory_   up to 32 characters - An identifier representing the destination company
-* fromFiscalRegType - _mandatory_  integer - Source company identifier type:  (1=CNPJ || 2=CPF || 3=CNES || 4=RP || 5=CRM)
+* fromFiscalRegType - _mandatory_  integer - Source company identifier type:  (1=CNPJ || 2=CPF || 3=CNES || 4=RP || 5=CRM || 6=SGLN || 7=RN)
 * latitude - _optional_  float number - latitude of the event happened if not provided the user default latitude will be used
 * longitude - _optional_  float number - longitude of the event happened if not provided the user default latitude will be used
 * docs - _mandatory_ an array of document objects - must have at least one nota fiscal document!
