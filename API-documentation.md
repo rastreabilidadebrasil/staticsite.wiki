@@ -15,7 +15,8 @@
     6. [transference message](#transference-message)
     7. [end of life message](#end-of-life-message)
     8. [cancel event](#cancel-event)
-    9. [status service](#status-service)
+    9. [events sync response structure](#events-sync-response-structure)
+    10. [status service](#status-service)
 
 
 ## Introduction
@@ -368,12 +369,88 @@ Create an aggregation and register its items in a single message
 }
 ```
 
+### events sync response structure
+
+* token - _sempre vem_ - é o código que identifica a requisição, serve para chamar o status service, caso o campo _httpStatus_ não venha no corpo, indicando que a resposta será assíncrona. Quando há erro de autenticação/autorização ou no formato da mensagem enviada, esse campo não vem.
+* httpStatus - _optional_ - a presença desse campo indica uma resposta síncrona. Se o valor for 200, o evento foi executado com sucesso, 400 erro de negócio detalhado nos campos _name_ e _number_, 300 checkin pendente do checkout correspondente, que será concluído assim que o checkout estiver OK.
+(Os campos abaixo só aparecem em casos de _httpStatus_ 300 ou 400)
+* number - código do erro.
+* name - descrição do erro.
+* items - Não é obrigatório vir esse campo. Existem eventos que afetam vários TrackableItems, quando acontece algum erro, nesse campo vem a lista de Ids de itens problemáticos em relação ao erro indicado nos campos _name_ e _number_
+* errors - Também não vem sempre, só quando erro apresentado acima precisa ser decomposto. Esse campo é uma lista de objetos, onde cada objeto e composto pelos seguintes campos já apresentados acima: _httpStatus_, _number_, _name_ e _items_. Nas mesmas condições já descritas.
+
+### success message
+```json
+{
+  "token": "0000O5BQGJ0W",
+  "httpCode": 200
+}
+```
+
+### pending result
+```json
+{
+  "token": "0000O5BQGJ0W"
+}
+```
+### single error
+```json
+{
+  "number": 2000,
+  "name": "USER_NOT_LOGGED",
+  "httpCode": 401
+}
+```
+
+### single error with items
+```json
+{
+  "number": 7000,
+  "name": "DUPLICATED_IUM",
+  "httpCode": 400,
+  "items": [
+    "100330154001214454349586051014H2Z8ZV66",
+    "100330154001214454349586061014H2Z8ZV66",
+    "100330154001214454349586071014H2Z8ZV66"
+  ],
+  "token": "000O5BQLN01C"
+}
+```
+
+### decomposed erros
+```json
+{
+  "number": 7022,
+  "name": "BUSINESS_VALIDATION_ERROR",
+  "httpCode": 400,
+  "errors": [
+    {
+      "number": 7003,
+      "name": "CHRONOLOGY_ERROR",
+      "httpCode": 400,
+      "items": [
+        "100330154001214454349583071014H2Z8ZV66"
+      ]
+    },
+    {
+      "number": 7004,
+      "name": "POSSESSION_ERROR",
+      "httpCode": 400,
+      "items": [
+        "100330154001214454349583071014H2Z8ZV66"
+      ]
+    }
+  ],
+  "token": "000O5BQVS020"
+}
+```
 ### status service
 * url: */rest/2/eventstatus/{clientSideToken}*
 * http method: *GET*
 
 
 #### Message response on success
+```json
 {
   "status": {
     "code":200
