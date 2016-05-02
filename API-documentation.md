@@ -174,7 +174,7 @@ All api messages should have the following header fields
 
 ### aggregation message
 create or update an aggregation with previously registered items
-* url: */rest/1/event/aggregate* 
+* url: */rest/2/event/aggregate* 
 * http method: *POST*
 
 #### message body
@@ -198,43 +198,6 @@ create or update an aggregation with previously registered items
 "info":"pallet operator",
 "originId":1,
 "timestamp":1415642847,
-"timezoneOffset": -3
-}
-```
-
-### register and aggregate message
-Create an aggregation and register its items in a single message
-* url: */rest/1/event/registeraggregate*
-* http method: *POST*
-
-#### message body
-* parentId - _mandatory_ - up to 64 alpha numeric - group identifier to be registered
-* items:
-    * gtin - _mandatory_ - up to 14 digits
-    * anvisaNumber - _mandatory_ - 13 numeric elements
-    * serialNumbers - _mandatory_ - **ARRAY** of 13 numeric elements (up to 500)
-    * batchNumber - _mandatory_ - up to 32 alpha numeric elements
-    * expirationDate - _mandatory_ -  DDMMYY format
-* volumeTypeCode - _mandatory_ - Integer (100=Pallet || 200= Bundle || 300= Case || 400= Package || 500= Virtual)
-* clientUserInfo - _optional_ - up to 256 alpha numeric - should be used as an _"open"_ field, intended for security related information
-* timestamp - _mandatory_ - Unix epoch time
-* timezoneOffset - _mandatory_ - signed integer
-
-####message body example
-```json
-{
-"parentId": "543439074309988965",
-"items": {
-      "gtin": "12345678901234",
-      "anvisaNumber": "1234567890123",
-      "batchCode": "AHF74634",
-      "expirationDate": "161014",
-      "serialNumbers": ["0123987654321", "0123987654322", "0123987654323"],
-},
-"volumeTypeCode": 300,
-"info": "pallet operator",
-"originId": 1,
-"timestamp": 1415642847,
 "timezoneOffset": -3
 }
 ```
