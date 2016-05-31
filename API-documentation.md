@@ -280,6 +280,8 @@ create or update an aggregation with previously registered items
 
 #### message body
 * code - _mandatory_ - The event code - should be one of the listed below:
+    * 1012 Automatic Rejection
+    * 1014 Manual Rejection
     * 1017 Quality
     * 1019 Retention
     * 5001 dispensation 
