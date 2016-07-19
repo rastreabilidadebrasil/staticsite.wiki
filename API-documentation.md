@@ -85,7 +85,7 @@ Message ordering is *paramount* so messages with common items (i.e. messages hav
 All send events are asynchronously processed accordingly to these business rules:
 * Existence (not applied for registration calls) - The item should be previously registered at RB
 * Ownership - The item should be in possession of the event caller, which means that the product should not have a checkout from the user company registered before. (Regarding registration messages the validation is slightly different: the item will be checked for duplication and that if the company has production rights for this GTIN number)
-* Chronology - The system is not going to accept messages that have timestamp that are less than the previously last accepted message timestamp, in other words, no event can have a date that is less that the last received and processed event
+* Chronology - The system is not going to accept messages that have timestamp that are less or equal than the previously last accepted message timestamp, in other words, no event can have a date that is less or equal that the last received and processed event
 * Availability - The system is not going to accept messages that have items that are not available (i.e. have been disposed - theft, destruction, quality retention or any other end of life event status)
 
 ## User Interaction
