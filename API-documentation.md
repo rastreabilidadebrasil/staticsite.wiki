@@ -446,7 +446,7 @@ create or update an aggregation with previously registered items
   }
 }
 ```
- ### find checkout
+### find checkout
 * url: */rest/2/search/event_report/checkout/{nf}*
 * http method: *GET*
 
@@ -564,7 +564,7 @@ create or update an aggregation with previously registered items
   "httpCode": 404
 }
 ```
-  ### find aggregation
+### find aggregation
 * url: */rest/2/search/trackable_item/group/{agregacao}*
 * http method: *GET*
 
