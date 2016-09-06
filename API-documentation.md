@@ -17,6 +17,9 @@
     8. [cancel event](#cancel-event)
     9. [events sync response structure](#events-sync-response-structure)
     10. [status service](#status-service)
+    11. [find checkout](#find-checkout)
+    12. [find aggregation](#find-aggregation)
+
 
 
 ## Introduction
@@ -443,7 +446,7 @@ create or update an aggregation with previously registered items
   }
 }
 ```
- ### consulta checkout
+ ### find checkout
 * url: */rest/2/search/event_report/checkout/{nf}*
 * http method: *GET*
 
@@ -561,7 +564,7 @@ create or update an aggregation with previously registered items
   "httpCode": 404
 }
 ```
-  ### consulta agregacao
+  ### find aggregation
 * url: */rest/2/search/trackable_item/group/{agregacao}*
 * http method: *GET*
 
