@@ -443,4 +443,622 @@ create or update an aggregation with previously registered items
   }
 }
 ```
- 
+ ### consulta checkout
+* url: */rest/2/search/event_report/checkout/{nf}*
+* http method: *GET*
+
+
+#### Message response on success
+```json
+{
+  "code": 4001,
+  "timestamp": 1452889462,
+  "timezoneOffset": -2,
+  "docs": [
+    {
+      "type": "NF",
+      "key": "35150860409075011863550010017111711115468296",
+      "id": "001711171001"
+    }
+  ],
+  "toCompany": {
+    "id": "00000000000000",
+    "regType": 1
+  },
+  "byCompany": {
+    "id": "05886614000136",
+    "regType": 1
+  },
+  "fromCompany": {
+    "id": "61230314000507",
+    "regType": 1
+  },
+  "toFiscal": {
+    "id": "01798578786",
+    "regType": 2
+  },
+  "fromFiscal": {
+    "id": "60409075011863",
+    "regType": 1
+  },
+  "eventId": "0000O6KJ9S0I",
+  "items": ["00278960942000139044"],
+  "notaFiscal": {
+    "products": [
+      {
+        "name": "BSO - Ritual Lungo (unit)",
+        "quant": "1,0000",
+        "commercialUnit": "UN",
+        "value": "39,13",
+        "productCode": "50050/L",
+        "NCMcode": "69111090",
+        "CFOP": "6910",
+        "EANcomercial": "7630030386671",
+        "EANfiscal": "7630030386671",
+        "commercialUnitValue": "39,1304300000",
+        "fiscalUnitValue": "39,1304300000",
+        "purchaseOrderNumber": "49117756"
+      },
+      {
+        "name": "BSO 150 Capsules - Intense NET/TEL",
+        "quant": "1,0000",
+        "commercialUnit": "UN",
+        "value": "285,00",
+        "productCode": "9822",
+        "NCMcode": "09012100",
+        "CFOP": "6108",
+        "EANcomercial": "7630030384325",
+        "EANfiscal": "7630030384325",
+        "commercialUnitValue": "285,0000000000",
+        "fiscalUnitValue": "285,0000000000",
+        "purchaseOrderNumber": "49117756"
+      }
+    ],
+    "transportationCompany": {
+      "name": "DIRECT EXPRESS LOGISTICA INTEGRADA SA",
+      "cnpj": "05.886.614/0001-36",
+      "stateInscription": "206211938117",
+      "address": "AVENIDA TAMBORE",
+      "city": "BARUERI",
+      "state": "SP"
+    },
+    "sourceCompany": {
+      "name": "NESTLE BRASIL LTDA",
+      "fantasyName": "NESTLE BRASIL L",
+      "cnpj": "60.409.075/0118-63",
+      "address": "Estrada dos Alvarengas, Predio 1 Parte A",
+      "district": "Jardim Alvarengas",
+      "zipCode": "09850-550",
+      "city": "Sao Bernardo Campo",
+      "phone": "8777-7737",
+      "state": "SP",
+      "country": "BRASIL",
+      "stateInscription": "3548708",
+      "cityInscription": ""
+    },
+    "destinationCompany": {
+      "name": "Marcus David Bronstein",
+      "cnpj": "017.985.787-86",
+      "address": "Rua Da Quitanda, 2. Andar",
+      "district": "Centro",
+      "zipCode": "20091-902",
+      "city": "RIO DE JANEIRO",
+      "phone": "",
+      "state": "RJ",
+      "country": "BRASIL",
+      "stateInscription": "",
+      "email": "marcusdb@gmail.com;"
+    },
+    "additionaInfo": "Val aproximado Tributos R$ 32,21  ( 9,76 %) BR - Directlog Courier Standard escritorio REGUS - edificio sul america / SEU PEDIDO - 49117756   LOTE = 120864 / Entrega: Rua Da Quitanda, 86 2. Andar Centro - Rio De Janeiro - RJ-CEP:20091902 - A/C  / Modo de Pagamento = IC escritorio REGUS - edificio sul america *** Para obter 2a via boleto bancario acesse www.itaubba.com.br/meusboletos duvidas contate 0800 7777 747 ***  Cliente : 00119693  Pedido : 11546829"
+  }
+}
+```
+#### Message response on error
+```json
+{
+  "number": 5038,
+  "name": "EVENT_NOTFOUND",
+  "httpCode": 404
+}
+```
+  ### consulta agregacao
+* url: */rest/2/search/trackable_item/group/{agregacao}*
+* http method: *GET*
+
+
+#### Message response on success
+```json
+{
+  "current": [
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500952044158504315031816C0800",
+      "serialNumber": "2044158504315"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500952137832646576031816C0800",
+      "serialNumber": "2137832646576"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500950323753214991031816C0800",
+      "serialNumber": "0323753214991"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500951443112921388031816C0800",
+      "serialNumber": "1443112921388"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500953394817047799031816C0800",
+      "serialNumber": "3394817047799"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500959500626377416031816C0800",
+      "serialNumber": "9500626377416"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500958498241491781031816C0800",
+      "serialNumber": "8498241491781"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500954795601909392031816C0800",
+      "serialNumber": "4795601909392"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500950683568642178031816C0800",
+      "serialNumber": "0683568642178"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500952862220178307031816C0800",
+      "serialNumber": "2862220178307"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500955004421366962031816C0800",
+      "serialNumber": "5004421366962"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500956853772524727031816C0800",
+      "serialNumber": "6853772524727"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500956227079223756031816C0800",
+      "serialNumber": "6227079223756"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500953389747376211031816C0800",
+      "serialNumber": "3389747376211"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500954708673863657031816C0800",
+      "serialNumber": "4708673863657"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500950045790787180031816C0800",
+      "serialNumber": "0045790787180"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500950452811828758031816C0800",
+      "serialNumber": "0452811828758"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500955062783432359031816C0800",
+      "serialNumber": "5062783432359"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500952302508046267031816C0800",
+      "serialNumber": "2302508046267"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500954661641368192031816C0800",
+      "serialNumber": "4661641368192"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500957162207243523031816C0800",
+      "serialNumber": "7162207243523"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500959177035842257031816C0800",
+      "serialNumber": "9177035842257"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500959680074826899031816C0800",
+      "serialNumber": "9680074826899"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500954267850750308031816C0800",
+      "serialNumber": "4267850750308"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500957435123243184031816C0800",
+      "serialNumber": "7435123243184"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500953525697267965031816C0800",
+      "serialNumber": "3525697267965"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500956889873147371031816C0800",
+      "serialNumber": "6889873147371"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500958328783139023031816C0800",
+      "serialNumber": "8328783139023"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500958054514303064031816C0800",
+      "serialNumber": "8054514303064"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500955304407886828031816C0800",
+      "serialNumber": "5304407886828"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500953306996433588031816C0800",
+      "serialNumber": "3306996433588"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500958384757923913031816C0800",
+      "serialNumber": "8384757923913"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500958842877836712031816C0800",
+      "serialNumber": "8842877836712"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500951401486323013031816C0800",
+      "serialNumber": "1401486323013"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500954446924362142031816C0800",
+      "serialNumber": "4446924362142"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500956200536741524031816C0800",
+      "serialNumber": "6200536741524"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500957560014595939031816C0800",
+      "serialNumber": "7560014595939"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500956722986183450031816C0800",
+      "serialNumber": "6722986183450"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500950852440040307031816C0800",
+      "serialNumber": "0852440040307"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500952697776998979031816C0800",
+      "serialNumber": "2697776998979"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500950147145999391031816C0800",
+      "serialNumber": "0147145999391"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500950172918097776031816C0800",
+      "serialNumber": "0172918097776"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500958785986550129031816C0800",
+      "serialNumber": "8785986550129"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500950149261992192031816C0800",
+      "serialNumber": "0149261992192"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500952791391140135031816C0800",
+      "serialNumber": "2791391140135"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500958360473888799031816C0800",
+      "serialNumber": "8360473888799"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500956125562688511031816C0800",
+      "serialNumber": "6125562688511"
+    },
+    {
+      "anvisaNumber": "1003301150095",
+      "batchCode": "16C0800",
+      "companyId": 386,
+      "creationEventId": "000O6M0FB04G",
+      "expirationDate": 1519862400000,
+      "gtin": "7896094203020",
+      "id": "10033011500954961646503193031816C0800",
+      "serialNumber": "4961646503193"
+    }
+  ],
+  "id": "00278960942000139044"
+}
+```
+#### Message response on error
+```json
+{
+  "number": 5041,
+  "name": "TRACKABLEITEM_NOTFOUND",
+  "httpCode": 404
+}
+```
