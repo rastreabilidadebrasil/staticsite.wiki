@@ -450,6 +450,7 @@ create or update an aggregation with previously registered items
 * url: */rest/2/search/event_report/checkout/{nf}*
 * http method: *GET*
 
+Consulta checkout através da nota fiscal.
 
 #### Message response on success
 ```json
@@ -568,6 +569,7 @@ create or update an aggregation with previously registered items
 * url: */rest/2/search/trackable_item/group/{agregacao}*
 * http method: *GET*
 
+Lista os filhos dada o número de uma agregação.
 
 #### Message response on success
 ```json
