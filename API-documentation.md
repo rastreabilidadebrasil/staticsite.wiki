@@ -257,7 +257,7 @@ create or update an aggregation with previously registered items
 #### message body example
 ```json
 {
-"code":4001,
+"code":3001,
 "trackableItemId":"003443400434343",
 "timestamp":1604828336,
 "timezoneOffset":-3,
@@ -273,7 +273,8 @@ create or update an aggregation with previously registered items
 "fromFiscalCpId":"00000000000000",
 "fromFiscalRegType":1,
 "byUniversalCompanyId":"89281688000139",
-"byCpRegType":1
+"byCpRegType":1,
+"unpack":true
 }
 ```
 ### end of life message (quality retention, destruction, etc.. )
