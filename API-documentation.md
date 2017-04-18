@@ -117,7 +117,7 @@ All api messages should have the following header fields
 * http method: *POST*
 
 
-####message body:
+#### message body:
 * trackableItem
   * gtin - _mandatory_ - up to 14 digits
   * anvisaNumber - _mandatory_ - 13 numeric elements
