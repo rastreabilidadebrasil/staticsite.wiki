@@ -13,7 +13,7 @@
     4. [aggregation message](#aggregation-message)
     5. [register and aggregate message](#register-and-aggregate-message)
     6. [transference message](#transference-message-checkout-or-checkin)
-    7. [end of life message](#end-of-life-message)
+    7. [end of life message](#end-of-life-message-quality-retention-destruction-etc-)
     8. [cancel event](#cancel-event)
     9. [events sync response structure](#events-sync-response-structure)
     10. [status service](#status-service)
