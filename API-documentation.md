@@ -240,6 +240,7 @@ create or update an aggregation with previously registered items
 * fromFiscalRegType - _mandatory_  integer - Source company identifier type:  (1=CNPJ || 2=CPF || 3=CNES || 4=RP || 5=CRM || 6=SGLN || 7=RN)
 * latitude - _optional_  float number - latitude of the event happened if not provided the user default latitude will be used
 * longitude - _optional_  float number - longitude of the event happened if not provided the user default latitude will be used
+* unpack - _optional boolean - only used for checkin messages, if present and true will cause the aggregations in the highest level to be dismantled, effectively it means that all items or aggregations below the highest level will be parentless 
 * docs - _mandatory_ an array of document objects - must have at least one nota fiscal document!
     * document object:
         * type 
