@@ -12,7 +12,7 @@
     3. [batch medical item registration message](#batch-medical-item-registration-message)
     4. [aggregation message](#aggregation-message)
     5. [register and aggregate message](#register-and-aggregate-message)
-    6. [transference message](#transference-message)
+    6. [transference message](#transference-message-checkout-or-checkin)
     7. [end of life message](#end-of-life-message)
     8. [cancel event](#cancel-event)
     9. [events sync response structure](#events-sync-response-structure)
