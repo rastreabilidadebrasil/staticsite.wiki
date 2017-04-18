@@ -128,7 +128,7 @@ All api messages should have the following header fields
 * timestamp - _mandatory_ - Unix Timestamp in seconds
 * timezoneOffset - _mandatory_ - signed integer
 
-####message body example
+#### message body example
 ```json
 {
 "trackableItem":{
@@ -160,7 +160,7 @@ All api messages should have the following header fields
 * timestamp - _mandatory_ - Unix Timestamp
 * timezoneOffset - _mandatory_ - signed integer
 
-####message body example
+#### message body example
 ```json
 {
 "gtin":"12345678901234",
@@ -188,7 +188,7 @@ create or update an aggregation with previously registered items
 * timestamp - _mandatory_ - Unix epoch time
 * timezoneOffset - _mandatory_ - signed integer
 
-####message body example
+#### message body example
 ```json
 {
 "parentId":"543439074309988965",
