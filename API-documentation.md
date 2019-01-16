@@ -110,7 +110,7 @@ All api messages should have the following header fields
 * Company-Id: the company identification number provided by RB
 * Login: the username 
 * Auth-Token: the authentication token provided by RB or through the login process
-* ClientSideToken - UUID -  a UUID is represented by 32 lowercase hexadecimal digits, displayed in five groups separated by hyphens, in the form 8-4-4-4-12 for a total of 36 characters (32 alphanumeric characters and four hyphens).
+* ClientSideToken: (optional) - UUID -  a UUID is represented by 32 lowercase hexadecimal digits, displayed in five groups separated by hyphens, in the form 8-4-4-4-12 for a total of 36 characters (32 alphanumeric characters and four hyphens).
 
 ### single medical item registration message
 * url: */rest/2/event/medical_item/registration*
@@ -122,11 +122,12 @@ All api messages should have the following header fields
   * gtin - _mandatory_ - up to 14 digits
   * anvisaNumber - _mandatory_ - 13 numeric elements
   * serialNumber - _mandatory_ - 13 numeric elements
-  * batchCode - _mandatory_ - up to 32 alpha numeric elements
+  * batchCode - _mandatory_ - up to 20 alpha numeric elements (Uppercase is _MANDATORY_)
   * expirationDate - _mandatory_ -  DDMMYY format
 * info - _optional_ - up to 256 alpha numeric - should be used as an _"open"_ field, intended for security related information
 * timestamp - _mandatory_ - Unix Timestamp in seconds
 * timezoneOffset - _mandatory_ - signed integer
+* isFreeSample - _optional_ - boolean
 
 #### message body example
 ```json
@@ -138,6 +139,7 @@ All api messages should have the following header fields
     "batchCode":"AAAAAA",
     "expirationDate":"1014"
 },
+"isFreeSample": false,
 "info":"this is an example",
 "timestamp":1404828334,
 "timezoneOffset":-3
@@ -154,11 +156,13 @@ All api messages should have the following header fields
 * gtin - _mandatory_ - up to 14 digits
 * anvisaNumber - _mandatory_ - 13 numeric elements
 * serialNumbers - _mandatory_ - **ARRAY** of 13 numeric elements (up to 500)
-* batchNumber - _mandatory_ - up to 32 alpha numeric elements
+* batchCode - _mandatory_ - up to 20 alpha numeric elements (uppercase)
+* productionDate - _optional -  DDMMYY format
 * expirationDate - _mandatory_ -  DDMMYY format
 * info - _optional_ - up to 256 alpha numeric - should be used as an _"open"_ field, intended for security related information
 * timestamp - _mandatory_ - Unix Timestamp
 * timezoneOffset - _mandatory_ - signed integer
+* isFreeSample - _optional_ - boolean
 
 #### message body example
 ```json
@@ -166,12 +170,14 @@ All api messages should have the following header fields
 "gtin":"12345678901234",
 "anvisaNumber":"1234567890123",
 "batchCode":"AHF74634",
+"productionDate":"160114",
 "expirationDate":"161014",
 "serialNumbers":["0123987654321","0123987654322","0123987654323"],
 "clientUserInfo":"line operator 1",
 "timestamp":1404836728,
 "timezoneOffset": -3,
 "info":"this is an example",
+"isFreeSample": false,
 }
 ```
 
@@ -185,6 +191,8 @@ create or update an aggregation with previously registered items
 * childrenIds - _mandatory_ -  ARRAY of trackableItemId (IUMs or other aggregations)
 * volumeTypeCode - _mandatory_ - Integer (100=Pallet || 200= Bundle || 300= Case || 400= Package || 500= Virtual)
 * info - _optional_ - up to 256 alpha numeric - should be used as an _"open"_ field, intended for security related information
+* newAggr - _optional_ - boolean - default false - if true, the aggregation will only be created if the identifier does not exist
+* unpack - _optional_ - boolean - default true - if you are rebuilding a box contained on a pallet, and the value is true, the same will be removed from it. If the value is false, keep boxes hierarchy the same
 * timestamp - _mandatory_ - Unix epoch time
 * timezoneOffset - _mandatory_ - signed integer
 
@@ -199,7 +207,7 @@ create or update an aggregation with previously registered items
     ],
 "volumeTypeCode":300,    
 "info":"pallet operator",
-"originId":1,
+"newAggr": false,
 "timestamp":1415642847,
 "timezoneOffset": -3
 }
