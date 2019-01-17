@@ -208,6 +208,7 @@ create or update an aggregation with previously registered items
 "volumeTypeCode":300,    
 "info":"pallet operator",
 "newAggr": false,
+"unpack": true,
 "timestamp":1415642847,
 "timezoneOffset": -3
 }
@@ -225,14 +226,18 @@ create or update an aggregation with previously registered items
     * 3004 devolution checkin (recebimento em devolução)
     * 3005 recall checkin (recebimento em recolhimento) 
     * 3006 free sample checkin (recebimento de amostra gratis)
+    * 3007 damaged (recebimento por avaria) 
+    * 3008 expired (recebimento por expiração)
     * 4001 sale checkout (entrega de venda)
     * 4002 transfer checkout (entrega de transferencia) 
     * 4003 donation checkout (entrega de doação)
     * 4004 devolution checkout (entrega de devolução)
     * 4005 recall checkout (entrega de recolhimento)
     * 4006 free sample checkout (entrega de amostra gratis) 
-    * 8000 importation
-* trackableItemId - _mandatory_ - up to 64 alpha numeric **IMPORTANT** COULD BE EITHER AN IUM (unique medical identifier) OR AN AGGREGATION_ID/GROUP_ID (registered previously through the aggregation service)
+    * 4007 damaged (entrega de avaria)
+    * 4008 expired (entrega de expiração)
+
+* trackableItemIds - _mandatory_ - ARRAY OF ITEMS up to 64 alpha numeric **IMPORTANT** COULD BE EITHER AN IUM (unique medical identifier) OR AN AGGREGATION_ID/GROUP_ID (registered previously through the aggregation service)
 * info - _optional_ - up to 1024 alpha numeric - To be used for events that need further detail (i.e. to which physician the giveaway/sample was given to or why the aggregation shipment was disabled)
 * timestamp - _mandatory_  Unix epoch time IN SECONDS (NOT milliseconds)
 * timezoneOffset - _mandatory_  signed integer
@@ -252,21 +257,21 @@ create or update an aggregation with previously registered items
 * docs - _mandatory_ an array of document objects - must have at least one nota fiscal document!
     * document object:
         * type 
-            * NF    NOTA FISCAL 
-            * PO    ORDEM DE COMPRA
-            * BOL    BILL OF LANDING
-            * INV    INVOICE
-            * RMA    RETURN MERCHANDISE AUTHORIZATION
-            * PDG    PEDIGREE
-            * DAV    DESPATCH ADVICE
-            * RAV    RECEIVING ADVICE            
+            * NF  - NOTA FISCAL 
+            * PO  - ORDEM DE COMPRA
+            * BOL - BILL OF LANDING
+            * INV - INVOICE
+            * RMA - RETURN MERCHANDISE AUTHORIZATION
+            * PDG - PEDIGREE
+            * DAV - DESPATCH ADVICE
+            * RAV - RECEIVING ADVICE            
         * id - document identification number/code
 
 #### message body example
 ```json
 {
 "code":3001,
-"trackableItemId":"003443400434343",
+"trackableItemIds": ["003443400434343"],
 "timestamp":1604828336,
 "timezoneOffset":-3,
 "docs": [{"type": "PO", "id": "36374343"}, {"type": "NF", "id": "89223.2323"}],
@@ -295,15 +300,18 @@ create or update an aggregation with previously registered items
 * code - _mandatory_ - The event code - should be one of the listed below:
     * 1012 Automatic Rejection
     * 1014 Manual Rejection
-    * 1017 Quality
-    * 1019 Retention
-    * 5001 dispensation 
-    * 5001 dispensation 
-    * 5002 baixa(?)
-    * 5003 misplacement
-    * 5004 loss
-    * 5005 discard
-    * 5005 Insurance Occurrence
+    * 1016 Manual removal
+    * 1017 Manual Quality
+    * 1019 Manual Retention
+    * 5001 Dispensation 
+    * 5005 Discard
+    * 5006 Deplete
+    * 5007 Damage
+    * 5008 Theft
+    * 5011 Disappearance
+    * 5012 Retention
+    * 5013 Export
+
 * trackableItemIds - _mandatory_ - ARRAY OF ITEMS up to 64 alpha numeric **IMPORTANT** COULD BE EITHER AN IUM (unique medical identifier) OR AN AGGREGATION_ID/GROUP_ID (registered previously through the aggregation service)
 * info - _optional_ - up to 1024 alpha numeric - To be used for events that need further detail (i.e. to which physician the giveaway/sample was given to or why the aggregation shipment was disabled)
 * timestamp - _mandatory_  Unix epoch time IN SECONDS (NOT milliseconds)
@@ -423,7 +431,7 @@ create or update an aggregation with previously registered items
 }
 ```
 ### status service
-* url: */rest/2/eventstatus/{clientSideToken}*
+* url: */rest/2/event/verify_status/{clientSideToken}*
 * http method: *GET*
 
 
