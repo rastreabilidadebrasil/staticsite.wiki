@@ -1,24 +1,25 @@
 # índice
-1. [Introdução](#introduction)
-2. [Protocolo de comunicação](#communication-protocol)
-3. [Token do Lado do Cliente](#client-side-token)
-4. [Verificação de Processo Assíncrono](#message-flow-and-asynchronous-process-verification) 
-5. [Regras de Negócio](#business-rules)
-6. [Interação com o Usuário](#user-interaction)
-7. [Requisitos do Sistema da API Consumer](#api-consumer-system-requirements)
-8. [API SERVICES](#api-services)
-    1. [especificação de mensagem do cabeçalho](#message-header-specification)
-    2. [mensagem única de registro de item médico em lote](#single-medical-item-registration-message)
+1. [Introdução](#introdução)
+2. [Protocolo de comunicação](#Protocolo-de-Comunicação)
+3. [Token do Lado do Cliente](#Token-do-Lado-do-Cliente)
+4. [Verificação de Processo Assíncrono](#Fluxo-de-Mensagens-e-Verificação-de-Processo-Assíncrono) 
+5. [Regras de Negócio](#Regras-de-Negócio)
+6. [Interação com o Usuário](#Interação-com-o-Usuário)
+7. [Requisitos do Sistema da API Consumer](#Requisitos-do-sistema-da-API-Consumer)
+8. [API SERVICES](#API-SERVICES)
+    1. [especificação de mensagem do cabeçalho](#Especificação-de-mensagem-do-cabeçalho)
+    2. [mensagem única de registro de item médico em lote](#mensagem-única-de-registro-de-item-médico-em-lote)
     3. [mensagem de registro de item médico em lote](#batch-medical-item-registration-message)
-    4. [mensagem de agregação](#aggregation-message)
-    5. [mensagem de agregação e registro](#register-and-aggregate-message)
-    6. [mensagem de transferência](#transference-message-checkout-or-checkin)
-    7. [mensagem de fim de vida](#end-of-life-message-quality-retention-destruction-etc-)
-    8. [cancelamento de evento](#cancel-event)
-    9. [estrutura de eventos síncronos](#events-sync-response-structure)
+    4. [mensagem de agregação](#mensagem-de-agregação)
+    5. [mensagem de agregação e registro](#mensagem-de-agregação-e-registro)
+    6. [mensagem de transferência](#mensagem-de-transferência-checkout-ou-checkin)
+    7. [mensagem de finalização](#mensagem-de-fim-de-vida-retenção-de-qualidade-destruição-etc)
+    8. [cancelamento de evento](#cancelamento-de-evento)
+    9. [estrutura de eventos síncronos](#estrutura-de-eventos-síncronos)
     10. [status service](#status-service)
-    11. [encontrar checkout](#find-checkout)
-    12. [encontrar a agregação](#find-aggregation)
+    11. [encontrar checkout](#encontrar-checkout)
+    12. [encontrar a agregação](#encontrar-a-agregação)
+
 
 
 
@@ -106,7 +107,7 @@ Requisitos mínimos para qualquer sistema de clientes a ser aprovado pelos padr�
 * Ter os controles de fila apropriados para garantir que, em caso de problemas de servidor ou conectividade, as mensagens serão enfileiradas corretamente e serão enviadas de acordo com as regras de ordem de item comuns mencionadas acima (se um item estiver presente em mais de uma mensagem, o sistema precisa garantir que as mensagens serão enviadas em ordem e que serão processadas com sucesso antes de enviar a próxima)
 * Avisar IMEDIATAMENTE o usuário que há um problema de comunicação (servidor ou conectividade) para que o usuário possa executar as ações adequadas.
 
-##API SERVICES
+## API SERVICES
 
 ### Especificação de mensagem do cabeçalho
 Todas as mensagens da API devem ter os seguintes campos de cabeçalho
@@ -316,7 +317,7 @@ criar ou atualizar uma agregação com itens previamente registrados
     * 5013 Export
 
 * trackableItemIds - _obrigatório_ - ARRAY DE ITENS até 64 caracteres numéricos ** IMPORTANTE ** PODERIA SER UM IUM (identificador médico exclusivo) OU UM AGGREGATION_ID / GROUP_ID (registrado anteriormente por meio do serviço de agregação)
-* info - _opcional_ - até 1024 alfanumérico - para ser usado em eventos que precisam de mais detalhes (ou seja, para qual médico a doação / amostra foi fornecida ou por que a remessa de agregação foi desativada)
+* info - _obrigatório_  - até 1024 alfanumérico - para ser usado em eventos que precisam de mais detalhes (ou seja, para qual médico a doação / amostra foi fornecida ou por que a remessa de agregação foi desativada)
 * timestamp - _obrigatório_  Unix epoch time EM SEGUNDOS (NÃO millisegundos)
 * timezoneOffset - _obrigatório_  signed integer
 * latitude - _opcional_  float number - latitude do evento acontece se não for fornecida a latitude padrão do usuário será usada
@@ -358,7 +359,7 @@ criar ou atualizar uma agregação com itens previamente registrados
 }
 ```
 
-### estrutura de eventos síncronas 
+#### estrutura de eventos síncronos 
 
 * token - _sempre vem_ - é o código que identifica a requisição, serve para chamar o status service, caso o campo _httpStatus_ não venha no corpo, indicando que a resposta será assíncrona. Quando há erro de autenticação/autorização ou no formato da mensagem enviada, esse campo não vem.
 * httpStatus - _optional_ - a presença desse campo indica uma resposta síncrona. Se o valor for 200, o evento foi executado com sucesso, 400 erro de negócio detalhado nos campos _name_ e _number_, 300 checkin pendente do checkout correspondente, que será concluído assim que o checkout estiver OK.
