@@ -46,7 +46,7 @@ Cumprimos as regras e recomendações do RFC 2616, vale citar o código de respo
 Se o processo ocorrer corretamente, você obterá um código 200.
 
 #### 4xx respostas 
-*SHOULD NOT BE RETRIED WITHOUT THE PROPER CORRECTIONS*
+* NÃO DEVE SER RETIDO SEM AS CORREÇÕES ADEQUADAS *
 
 
 Se você receber um código de status 4xx de uma solicitação, isso significa um dos seguintes:
