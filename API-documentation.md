@@ -1,135 +1,138 @@
-# Table of Contents
-1. [Introduction](#introduction)
-2. [Communication Protocol](#communication-protocol)
-3. [Client Side Token](#client-side-token)
-4. [Asynchronous process verification](#message-flow-and-asynchronous-process-verification) 
-5. [Business Rules](#business-rules)
-6. [User Interaction](#user-interaction)
-7. [API Consumer System requirements](#api-consumer-system-requirements)
+# índice
+1. [Introdução](#introduction)
+2. [Protocolo de comunicação](#communication-protocol)
+3. [Token do Lado do Cliente](#client-side-token)
+4. [Verificação de Processo Assíncrono](#message-flow-and-asynchronous-process-verification) 
+5. [Regras de Negócio](#business-rules)
+6. [Interação com o Usuário](#user-interaction)
+7. [Requisitos do Sistema da API Consumer](#api-consumer-system-requirements)
 8. [API SERVICES](#api-services)
-    1. [Message Header specification](#message-header-specification)
-    2. [single medical item registration message](#single-medical-item-registration-message)
-    3. [batch medical item registration message](#batch-medical-item-registration-message)
-    4. [aggregation message](#aggregation-message)
-    5. [register and aggregate message](#register-and-aggregate-message)
-    6. [transference message](#transference-message-checkout-or-checkin)
-    7. [end of life message](#end-of-life-message-quality-retention-destruction-etc-)
-    8. [cancel event](#cancel-event)
-    9. [events sync response structure](#events-sync-response-structure)
+    1. [especificação de mensagem do cabeçalho](#message-header-specification)
+    2. [mensagem única de registro de item médico em lote](#single-medical-item-registration-message)
+    3. [mensagem de registro de item médico em lote](#batch-medical-item-registration-message)
+    4. [mensagem de agregação](#aggregation-message)
+    5. [mensagem de agregação e registro](#register-and-aggregate-message)
+    6. [mensagem de transferência](#transference-message-checkout-or-checkin)
+    7. [mensagem de fim de vida](#end-of-life-message-quality-retention-destruction-etc-)
+    8. [cancelamento de evento](#cancel-event)
+    9. [estrutura de eventos síncronos](#events-sync-response-structure)
     10. [status service](#status-service)
-    11. [find checkout](#find-checkout)
-    12. [find aggregation](#find-aggregation)
+    11. [encontrar checkout](#find-checkout)
+    12. [encontrar a agregação](#find-aggregation)
 
 
 
-## Introduction
-This is the documentation site for R&B medical products track & trace proprietary API.
-Version 2.0 of the API is a revamped version and have plenty of new functionality under the hood.
-* Events are sent to the proper event capture service (registration,state change, aggregation or cancellation)
-* Once processed the message will return:
+## Introdução
+Este é o site de documentação da API de rastreabilidade de produtos médicos R&B
+A versão 2.0 da API é uma versão renovada e tem muitas novas funcionalidades
+* Os eventos são enviados para o serviço de captura de eventos (registro, alteração de estado, agregação ou cancelamento)
+* Uma vez processada, a mensagem retornará:
     * http response code 200 for messages that were processed _without_ errors
     * http response code 400 for messages that were processed _with_ errors
 
-## Communication Protocol
-RB's API works under http (https://www.w3.org/Protocols/rfc2616/rfc2616-sec6.html) over SSL, meaning that all messages are encrypted with the server public key and can only be read by the server using it's private key. The key authenticity is guaranteed by the certification authority present in the certificate hierarchy.
+## Protocolo de Comunicação
+A API da R&B funciona sob http (https://www.w3.org/Protocols/rfc2616/rfc2616-sec6.html) por SSL, o que significa que todas as mensagens são criptografadas com a chave pública do servidor e só podem ser lidas pelo servidor usando chave privada. A autenticidade da chave é garantida pela autoridade de certificação presente na hierarquia de certificados.
 
-We abide by the RFC2616 rules and recommendations, worth to quote is HTTP response code:
-* 1xx: Informational - Request received, continuing process
-* 2xx: Success - The action was successfully received, understood, and accepted
-* 3xx: Redirection - Further action must be taken in order to complete the request
-* 4xx: Client Error - The request contains bad syntax or cannot be fulfilled or contains business errors
-* 5xx: Server Error - The server failed to fulfil an apparently valid request
+Cumprimos as regras e recomendações do RFC 2616, vale citar o código de resposta HTTP:
+* 1xx: Informação - Solicitação recebida, continuando processo
+* 2xx: Sucesso - A ação foi recebida, entendida e aceita com sucesso
+* 3xx: Redirecionamento - outras ações devem ser tomadas para concluir a solicitação
+* 4xx: Erro do cliente - A solicitação contém uma sintaxe incorreta ou não pode ser atendida ou contém erros na regras de negócios
+* 5xx: Erro do servidor - O servidor não conseguiu atender a uma solicitação aparentemente válida
 
-**IMPLEMENTATION IMPORTANT INFORMATION**
+**INFORMAÇÃO IMPORTANTE DE IMPLEMENTAÇÃO**
 
-#### 2xx responses
-If the messages went through properly you are going to get a 200 code.
+#### 2xx respostas
+Se o processo ocorrer corretamente, você obterá um código 200.
 
-#### 4xx responses
+#### 4xx respostas 
 *SHOULD NOT BE RETRIED WITHOUT THE PROPER CORRECTIONS*
 
-If you receive a 4xx status code from a request it means one of the following:
+
+Se você receber um código de status 4xx de uma solicitação, isso significa um dos seguintes:
 * bad JSON format
-* authentication Issue - Your authentication information is not valid
-* authorization Issue - Although you have successfully authenticated, you are trying to perform an action which you do not have the proper permission
-* business rule Issue - (see [business rule](#business-rules))
+* authentication Issue - Suas informações de autenticação não são válidas
+* authorization Issue - Embora você tenha autenticado com sucesso, você está tentando realizar uma ação que não tem a devida permissão
+* business rule Issue - (veja a [regra de negócios](#business-rules))
 
-#### 5xx responses
-* 504 Gateway Timeout - *ATTENTION* please see [asynchronous process verification](#asynchronous-process-verification) before retrying
-* other 5xx errors - *SHOULD ALWAYS BE RETRIED* We suggest that the message should be retried after a predefined delay (maybe 30 seconds) but that is really up to your implementation requirements - usually means a server availability issue, so you should keep trying to send the messages until they through.
+#### 5xx respostas
+* 504 Gateway Timeout - *ATTENTION* por favor veja [verificação de processo Assíncrono](#asynchronous-process-verification) antes de tentar novamente
 
-#### Broken connection
-* *ATTENTION* please see[asynchronous process verification](#message-flow-and-asynchronous-process-verification) before retrying
+* other 5xx errors - *SHOULD ALWAYS BE RETRIED* Sugerimos que a mensagem seja repetida após um atraso predefinido (talvez 30 segundos), mas isso realmente corresponde aos seus requisitos de implementação - geralmente significa um problema de disponibilidade do servidor, portanto, você deve continuar tentando enviar as mensagens até que elas passem.
 
-## Client Side Token
-Client side token is a unique token generated by the API Consumer system that can be used later process verification in case of a communication problem
-The Client side token is **MANDATORY** for ALL track and trace messages and should be an implementation of the [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) version 4 or version 5 (accordingly to [RFC4122](https://tools.ietf.org/html/rfc4122))
-There are ready to go implementations of UUID for all known programming languages.
-
-## Message Flow and Asynchronous process verification
-In the advent of a timeout or a connection failure you need to verify if your message was properly processed or not before sending another message to the system.
-Usually chances are that your message were received by our system before the timeout or the connection to break. So the first step would be to check (see [status check service](#status-service)) using your client-side-token if the message was received and if it was processed without errors before sending any other message (under the risk of breaking the sacred rule of messaging ordering)
-
-**IMPLEMENTATION IMPORTANT INFORMATION:**
-Message ordering is *paramount* so messages with common items (i.e. messages have at least one common item  directly or indirectly affected) should only be send after confirming that the previous message was processed without errors
-*Here is how a failure should be handled*: An aggregation message and a quality retention message referring to the same aggregation should be send using the following flow:
-
-1. generate Client Side Token (UUID_1)
-2. send aggregation message with UUID_1
-3. while waiting for the aggregation message response the connection was dropped
-4. call the [status service](#status-service) using the UUID_1 token
-5. assuming that the status service response was that the aggregation message was processed without errors
-6. generate another Client Side Token (UUID_2) - have to be generated for every single message and cannot be reused
-7. send a quality retention message referring to the previously created (and confirmed) aggregation
-8. the system responds with a 200 code - processed without errors 
+#### Conexão quebrada
+* *ATTENTION* por favor veja [verificação de processo assíncrono](#message-flow-and-asynchronous-process-verification) antes de tentar novamente
 
 
-## Business Rules
-All send events are asynchronously processed accordingly to these business rules:
-* Existence (not applied for registration calls) - The item should be previously registered at RB
-* Ownership - The item should be in possession of the event caller, which means that the product should not have a checkout from the user company registered before. (Regarding registration messages the validation is slightly different: the item will be checked for duplication and that if the company has production rights for this GTIN number)
-* Chronology - The system is not going to accept messages that have timestamp that are less or equal than the previously last accepted message timestamp, in other words, no event can have a date that is less or equal that the last received and processed event
-* Availability - The system is not going to accept messages that have items that are not available (i.e. have been disposed - theft, destruction, quality retention or any other end of life event status)
+## Token do Lado do Cliente
+O token do lado do cliente é um token exclusivo gerado pelo sistema consumidor da API que pode ser usado posteriormente na verificação do processo em caso de um problema de comunicação
+O token do lado do cliente é ** OBRIGATÓRIO ** para TODAS as mensagens de rastreamento e rastreio e deve ser uma implementação da [UUID] (https://en.wikipedia.org/wiki/Universally_unique_identifier) versão 4 ou versão 5 (de acordo com [ RFC4122] (https://tools.ietf.org/html/rfc4122))
+Estão prontos para implementar o UUID para todas as linguagens de programação conhecidas.
 
-## User Interaction
-**IMPLEMENTATION IMPORTANT INFORMATION:** Any business rule error should be *IMMEDIATELY* notified to the current system user. Business rules infringement are a regulation fault and you want to notified the system user (usually through the system GUI), for instance, if there is an ownership error for an specific aggregation you should tell the user to select another aggregation identifier because this aggregation was previously used and that will be a severe regulation fault to allow the user to continue using the faulty identifier. (aggregations identifiers do expire in a configurable time frame, if the aggregation identifier is expired it's not going to trigger ownership errors).
+## Fluxo de Mensagens e Verificação de Processo Assíncrono
+No advento de atingir o tempo limite ou uma falha de conexão, você precisa verificar se a mensagem foi processada corretamente ou não antes de enviar outra mensagem ao sistema.
+Geralmente, as chances são de que sua mensagem tenha sido recebida pelo nosso sistema antes do tempo limite ou da conexão a ser interrompida. Portanto, o primeiro passo seria verificar (consulte [serviço de verificação de status] (# status-service)) usando o token do lado do cliente se a mensagem foi recebida e se foi processada sem erros antes de enviar qualquer outra mensagem (sob o risco de quebrar a regra sagrada de ordenação de mensagens)
 
-## API Consumer System requirements
-Minimum requirements for any client system to be approved by RB quality standards:
-* Have an audit trail of messages sent
-* Have reports of currently enqueued messages
-* Assure that messages are going to be processed in a orderly manner and that no sequence of messages with common items are going to be send without confirming the successful status of each one before send the next one.
-* Will IMMEDIATELY warn the user of a business rule violation
-* Will have the proper queue controls to guarantee that in case of server or connectivity issues the messages are going to be properly queued and are going to be send accordingly the common item order rules mentioned above (if an item is present at more then a message the system needs to guarantee that messages are going be send in order and that they will be successfully processed before send the next one)
-* Will IMMEDIATELY warn the user that there is a communication issue (server or connectivity) so the user can take the proper actions
+**INFORMAÇÃO IMPORTANTE DE IMPLEMENTAÇÃO:**
+A ordenação de mensagens é *primordial* para que as mensagens com itens comuns (isto é, as mensagens tenham pelo menos um item comum, direta ou indiretamente afetado) só devem ser enviadas depois de confirmar que a mensagem anterior foi processada sem erros
+*Veja como uma falha deve ser tratada *: uma mensagem de agregação e uma mensagem de retenção de qualidade referentes à mesma agregação devem ser enviadas usando o seguinte fluxo:
+
+1. gerar o Token do Lado do Cliente (UUID_1)
+2. enviar mensagem de agregação com UUID_1
+3. enquanto aguarda a resposta da mensagem de agregação para a conexão foi descartada
+4. chame o [status service] (# status-service) usando o UUID_1 token
+5. assumindo que a resposta do serviço de status foi de que a mensagem de agregação foi processada sem erros
+6. gere outro Token do Lado do Cliente (UUID_2) - tem que ser gerado para cada mensagem e não pode ser reutilizado
+7. envie uma mensagem de retenção de qualidade referente à agregação criada anteriormente (e confirmado)
+8. o sistema responde com um código 200 - processado sem erros
+
+
+## Regras de Negócio
+Todos os eventos de envio são processados de forma assíncrona de acordo com essas regras de negócios:
+* Existência (não solicitada para chamadas de registro) - O item deve estar previamente cadastrado na RB
+* Propriedade - O item deve estar em posse do chamador do evento, o que significa que o produto não deve ter um checkout da empresa usuária registrada anteriormente. (Em relação às mensagens de registro, a validação é um pouco diferente: o item será verificado quanto à duplicação e se a empresa tiver direitos de produção para esse número de GTIN)
+* Cronologia - O sistema não aceitará mensagens com registro de data e hora que sejam menores ou iguais do que o último registro de data e hora da mensagem aceito anteriormente. Em outras palavras, nenhum evento poderá ter uma data menor ou igual ao último evento recebido e processado.
+* Disponibilidade - O sistema não aceitará mensagens com itens que não estejam disponíveis (ou seja, descartados - roubo, destruição, retenção de qualidade ou qualquer outro status de evento de fim de vida)
+
+## Interação com o Usuário
+**INFORMAÇÃO IMPORTANTE DE IMPLEMENTAÇÃO:** Qualquer erro de regra de negócios deve ser * IMEDIATAMENTE * notificado ao usuário atual do sistema. A violação de regras de negócios é uma falha de regulamentação e você deseja notificar o usuário do sistema (geralmente por meio do sistema GUI), por exemplo, se houver um erro de propriedade para uma agregação, você deve informar ao usuário para selecionar outro identificador de agregação. usado e que será uma falha de regulação grave para permitir que o usuário continue usando o identificador defeituoso. (os identificadores de agregações expiram em um período de tempo configurável, se o identificador de agregação expirar, isso não acionará erros de propriedade).
+
+## Requisitos do sistema da API Consumer
+Requisitos mínimos para qualquer sistema de clientes a ser aprovado pelos padrões de qualidade da RB:
+* Ter um caminho de auditoria de mensagens enviadas
+* Ter relatórios de mensagens atualmente enfileiradas
+* Assegure-se de que as mensagens serão processadas de maneira ordenada e que nenhuma sequência de mensagens com itens comuns será enviada sem confirmar o status de bem sucedido de cada uma delas antes de enviar a próxima.
+* IMEDIATAMENTE avisar o usuário sobre uma violação de alguma regra de negócio
+* Ter os controles de fila apropriados para garantir que, em caso de problemas de servidor ou conectividade, as mensagens serão enfileiradas corretamente e serão enviadas de acordo com as regras de ordem de item comuns mencionadas acima (se um item estiver presente em mais de uma mensagem, o sistema precisa garantir que as mensagens serão enviadas em ordem e que serão processadas com sucesso antes de enviar a próxima)
+* Avisar IMEDIATAMENTE o usuário que há um problema de comunicação (servidor ou conectividade) para que o usuário possa executar as ações adequadas.
 
 ##API SERVICES
 
-### Message Header specification 
-All api messages should have the following header fields
-* Company-Id: the company identification number provided by RB
-* Login: the username 
-* Auth-Token: the authentication token provided by RB or through the login process
-* ClientSideToken: (optional) - UUID -  a UUID is represented by 32 lowercase hexadecimal digits, displayed in five groups separated by hyphens, in the form 8-4-4-4-12 for a total of 36 characters (32 alphanumeric characters and four hyphens).
+### Especificação de mensagem do cabeçalho
+Todas as mensagens da API devem ter os seguintes campos de cabeçalho
+* Company-Id: o número de identificação da empresa fornecido pela RB
+* Login: o usuário  
+* Auth-Token: o token de autenticação fornecido pelo RB ou pelo processo de login
+* ClientSideToken: (opcional) - UUID - um UUID é representado por 32 dígitos hexadecimais minúsculos, exibidos em cinco grupos separados por hífens, na forma 8-4-4-4-12 para um total de 36 caracteres (32 caracteres alfanuméricos e quatro hífens) .
 
 ### single medical item registration message
 * url: */rest/2/event/medical_item/registration*
 * http method: *POST*
 
 
-#### message body:
+#### corpo da mensagem:
 * trackableItem
-  * gtin - _mandatory_ - up to 14 digits
-  * anvisaNumber - _mandatory_ - 13 numeric elements
-  * serialNumber - _mandatory_ - 13 numeric elements
-  * batchCode - _mandatory_ - up to 20 alpha numeric elements (Uppercase is _MANDATORY_)
-  * expirationDate - _mandatory_ -  DDMMYY format
-* info - _optional_ - up to 256 alpha numeric - should be used as an _"open"_ field, intended for security related information
-* timestamp - _mandatory_ - Unix Timestamp in seconds
-* timezoneOffset - _mandatory_ - signed integer
-* isFreeSample - _optional_ - boolean
+  * gtin - _obrigatório_ - até 14 dígitos
+  * anvisaNumber - _obrigatório_ - 13 elementos numéricos
+  * serialNumber - _obrigatório_ - 13 elementos numéricos
+  * batchCode - _obrigatório_ - até 20 caracteres alfa num[ericos (Letra Maiúscula é _OBRIGATÓRIO_)
+  * expirationDate - _obrigatório_ -  DDMMYY format
+* info - _opcional_ - até 256 alpha numéricos - deve ser usado como um campo _"aberto"_, destinado a informações relacionadas à segurança
+* timestamp - _obrigatório_ - Unix Timestamp em segundos
+* timezoneOffset - _obrigatório_ - signed integer
+* isFreeSample - _opcional_ - boolean
 
-#### message body example
+#### exemplo do corpo da mensagem
 ```json
 {
 "trackableItem":{
@@ -147,24 +150,24 @@ All api messages should have the following header fields
 ```
 
 
-### batch medical item registration message
+### mensagem única de registro de item médico em lote
 * url: */rest/2/event/medical_item/registration/batch*
 * http method: *POST*
 
 
-#### message body
-* gtin - _mandatory_ - up to 14 digits
-* anvisaNumber - _mandatory_ - 13 numeric elements
-* serialNumbers - _mandatory_ - **ARRAY** of 13 numeric elements (up to 500)
-* batchCode - _mandatory_ - up to 20 alpha numeric elements (uppercase)
-* productionDate - _optional -  DDMMYY format
-* expirationDate - _mandatory_ -  DDMMYY format
-* info - _optional_ - up to 256 alpha numeric - should be used as an _"open"_ field, intended for security related information
-* timestamp - _mandatory_ - Unix Timestamp
-* timezoneOffset - _mandatory_ - signed integer
-* isFreeSample - _optional_ - boolean
+#### corpo da mensagem
+* gtin - _obrigatório_ - até 14 dígitos 
+* anvisaNumber - _obrigatório_ - 13 elementos numéricos
+* serialNumbers - _obrigatório_ - **ARRAY** de 13 elementos numéricos (até 500)
+* batchCode - _obrigatório_ - até 20 elementos alfa númericos (maiúsculas)
+* productionDate - _opcional_ - formato DDMMYY  
+* expirationDate - _obrigatório_ - format DDMMYY 
+* info - _optional_ - até 256 alfa numérico - deve ser usado como um campo _"aberto"_, destinado a informações relacionadas à segurança
+* timestamp - _obrigatório_ - Unix Timestamp
+* timezoneOffset - _obrigatório_ - signed integer
+* isFreeSample - _opcional_ - boolean
 
-#### message body example
+#### exemplo de corpo da mensagem
 ```json
 {
 "gtin":"12345678901234",
@@ -181,22 +184,22 @@ All api messages should have the following header fields
 }
 ```
 
-### aggregation message
-create or update an aggregation with previously registered items
+### mensagem de agregação 
+criar ou atualizar uma agregação com itens previamente registrados
 * url: */rest/2/event/aggregate* 
 * http method: *POST*
 
-#### message body
-* parentId - _mandatory_ - up to 64 alpha numeric - group identifier to be registered
-* childrenIds - _mandatory_ -  ARRAY of trackableItemId (IUMs or other aggregations)
-* volumeTypeCode - _mandatory_ - Integer (100=Pallet || 200= Bundle || 300= Case || 400= Package || 500= Virtual)
-* info - _optional_ - up to 256 alpha numeric - should be used as an _"open"_ field, intended for security related information
-* newAggr - _optional_ - boolean - default false - if true, the aggregation will only be created if the identifier does not exist
-* unpack - _optional_ - boolean - default true - if you are rebuilding a box contained on a pallet, and the value is true, the same will be removed from it. If the value is false, keep boxes hierarchy the same
-* timestamp - _mandatory_ - Unix epoch time
-* timezoneOffset - _mandatory_ - signed integer
+#### corpo da mensagem
+* parentId - _obrigatório_ - até 64 alfa numérico - identificador de grupo a ser registrado
+* childrenIds - _obrigatório_ -  ARRAY of trackableItemId (IUMs ou outras agregações)
+* volumeTypeCode - _obrigatório_ - Inteiro (100=Pallet || 200= Bundle || 300= Case || 400= Package || 500= Virtual)
+* info - _opcional_ - até 256 alfanuméricos - deve ser usado como um campo "aberto", destinado a informações relacionadas à segurança
+* newAggr - _opcional_ - boolean - default false - if true,  a agregação só será criada se o identificador não existir
+* unpack - _opcional_ - boolean - default true - Se você estiver reconstruindo uma caixa contida em um palete e o valor for true, o mesmo será removido dela. Se o valor for falso, mantenha a hierarquia das caixas igual
+* timestamp - _obrigatório_ - Unix epoch time
+* timezoneOffset - _obrigatório_ - signed integer
 
-#### message body example
+#### mensagem de agregação e registro
 ```json
 {
 "parentId":"543439074309988965",
@@ -214,12 +217,12 @@ create or update an aggregation with previously registered items
 }
 ```
 
-### transference message (checkout or checkin)
+### mensagem de transferência (checkout ou checkin)
 * url: */rest/2/event/change_state/batch*
 * http method: *POST*
 
-#### message body
-* code - _mandatory_ - The event code - should be one of the listed below:
+#### corpo da mensagem
+* code - obrigatório - O código do evento - deve ser um dos listados abaixo:
     * 3001 sale checkin (recebimento de compra)
     * 3002 transfer checkin (recebimento de transferencia)
     * 3003 donation checkin (recebimento em doação)
@@ -237,24 +240,24 @@ create or update an aggregation with previously registered items
     * 4007 damaged (entrega de avaria)
     * 4008 expired (entrega de expiração)
 
-* trackableItemIds - _mandatory_ - ARRAY OF ITEMS up to 64 alpha numeric **IMPORTANT** COULD BE EITHER AN IUM (unique medical identifier) OR AN AGGREGATION_ID/GROUP_ID (registered previously through the aggregation service)
-* info - _optional_ - up to 1024 alpha numeric - To be used for events that need further detail (i.e. to which physician the giveaway/sample was given to or why the aggregation shipment was disabled)
-* timestamp - _mandatory_  Unix epoch time IN SECONDS (NOT milliseconds)
-* timezoneOffset - _mandatory_  signed integer
-* toUniversalCompanyId - _mandatory_   up to 32 characters - An identifier representing the destination company
-* toCpRegType - _mandatory_  integer - Fiscal information of Destination company identifier type:  (1=CNPJ || 2=CPF || 3=CNES || 4=RP || 5=CRM || 6=SGLN || 7=RN)
-* toFiscalCpId - _mandatory_   up to 32 characters - An identifier representing the destination company
-* toFiscalRegType _mandatory_  integer - Destination company identifier type:  (1=CNPJ || 2=CPF || 3=CNES || 4=RP || 5=CRM || 6=SGLN || 7=RN)
-* byUniversalCompanyId - _mandatory_ (for all 3000s or 4000s codes) - An identifier representing the transportation company
-* byCpRegType _mandatory_ (for all 3000s or 4000s codes)  integer - transportation company identifier type:  (1=CNPJ || 2=CPF || 3=CNES || 4=RP || 5=CRM || 6=SGLN || 7=RN)
-* fromUniversalCompanyId - _mandatory_ (for all 3000s or 4000s codes) - An identifier representing the origin company 
-* fromCpRegType _mandatory_ (for all 3000s or 4000s codes)  integer - origin company identifier type:  (1=CNPJ || 2=CPF || 3=CNES || 4=RP || 5=CRM || 6=SGLN || 7=RN)
-* fromFiscalCpId- _mandatory_   up to 32 characters - An identifier representing the destination company
-* fromFiscalRegType - _mandatory_  integer - Source company identifier type:  (1=CNPJ || 2=CPF || 3=CNES || 4=RP || 5=CRM || 6=SGLN || 7=RN)
-* latitude - _optional_  float number - latitude of the event happened if not provided the user default latitude will be used
-* longitude - _optional_  float number - longitude of the event happened if not provided the user default latitude will be used
-* unpack - _optional boolean - only used for checkin messages, if present and true will cause the aggregations in the highest level to be dismantled, effectively it means that all items or aggregations below the highest level will be parentless 
-* docs - _mandatory_ an array of document objects - must have at least one nota fiscal document!
+* trackableItemIds - obrigatório - ARRAY DE ITENS até 64 alfanuméricos ** IMPORTANTE ** PODERIA SER UM IUM (identificador médico único) OU UM ID DE AGREGAÇÃO / GROUP_ID (registado anteriormente através do serviço de agregação)
+* info - _opcional_ - até 1024 alfanumérico - para ser usado em eventos que precisam de mais detalhes (ou seja, para qual médico a doação / amostra foi fornecida ou por que a remessa de agregação foi desativada)
+* timestamp - _obrigatório_  Unix epoch time tempo EM SEGUNDOS (NÃO milissegundos)
+* timezoneOffset - _obrigatório_  signed integer
+* toUniversalCompanyId - _obrigatório_   até 32 caracteres - um identificador representando a empresa de destino
+* toCpRegType - _obrigatório_  inteiro - Informações fiscais do tipo de identificador da empresa de destino:  (1=CNPJ || 2=CPF || 3=CNES || 4=RP || 5=CRM || 6=SGLN || 7=RN)
+* toFiscalCpId - _obrigatório_   até 32 caracteres - um identificador representando a empresa de destino
+* toFiscalRegType _obrigatório_  inteiro - Tipo de identificador da empresa de destino:  (1=CNPJ || 2=CPF || 3=CNES || 4=RP || 5=CRM || 6=SGLN || 7=RN)
+* byUniversalCompanyId - _obrigatório_ (for all 3000s or 4000s codes) - Identificador representando a empresa de transporte
+* byCpRegType _obrigatório_ (for all 3000s or 4000s codes)  inteiro - tipo de identificador da empresa de transporte:  (1=CNPJ || 2=CPF || 3=CNES || 4=RP || 5=CRM || 6=SGLN || 7=RN)
+* fromUniversalCompanyId - _obrigatório_ (for all 3000s or 4000s codes) - Um identificador representando a empresa de origem
+* fromCpRegType _obrigatório_ (for all 3000s or 4000s codes)  inteiro - tipo de identificador da empresa de origem:  (1=CNPJ || 2=CPF || 3=CNES || 4=RP || 5=CRM || 6=SGLN || 7=RN)
+* fromFiscalCpId- _obrigatório_   até 32 caracteres - Identificador representando a empresa de destino
+* fromFiscalRegType - _obrigatório_  integer - Source company identifier type:  (1=CNPJ || 2=CPF || 3=CNES || 4=RP || 5=CRM || 6=SGLN || 7=RN)
+* latitude - _opcional_  float number - latitude do evento acontece se não for fornecida a latitude padrão do usuário será usada
+* longitude - _opcional_  float number - longitude do evento acontece se não for fornecida a latitude padrão do usuário será usada
+* unpack - _opcional boolean - usado somente para mensagens de check-in, se presente e verdadeiro fará com que as agregações no nível mais alto sejam desmontadas, significa que todos os itens ou agregações abaixo do nível mais alto serão desprovidos de pai 
+* docs - _obrigatório_ Um array de objetos de documento - deve ter pelo menos um documento de nota fiscal!
     * document object:
         * type 
             * NF  - NOTA FISCAL 
@@ -267,7 +270,7 @@ create or update an aggregation with previously registered items
             * RAV - RECEIVING ADVICE            
         * id - document identification number/code
 
-#### message body example
+#### exemplo do corpo da mensagem
 ```json
 {
 "code":3001,
@@ -290,13 +293,13 @@ create or update an aggregation with previously registered items
 "unpack":true
 }
 ```
-### end of life message (quality retention, destruction, etc.. )
+### mensagem de fim de vida (retenção de qualidade, destruição, etc.)
 
 * url: */rest/2/event/change_state/batch*
 * http method: *POST*
 
 
-#### message body
+#### corpo da mensagem
 * code - _mandatory_ - The event code - should be one of the listed below:
     * 1012 Automatic Rejection
     * 1014 Manual Rejection
@@ -312,14 +315,14 @@ create or update an aggregation with previously registered items
     * 5012 Retention
     * 5013 Export
 
-* trackableItemIds - _mandatory_ - ARRAY OF ITEMS up to 64 alpha numeric **IMPORTANT** COULD BE EITHER AN IUM (unique medical identifier) OR AN AGGREGATION_ID/GROUP_ID (registered previously through the aggregation service)
-* info - _optional_ - up to 1024 alpha numeric - To be used for events that need further detail (i.e. to which physician the giveaway/sample was given to or why the aggregation shipment was disabled)
-* timestamp - _mandatory_  Unix epoch time IN SECONDS (NOT milliseconds)
-* timezoneOffset - _mandatory_  signed integer
-* latitude - _optional_  float number - latitude of the event happened if not provided the user default latitude will be used
-* longitude - _optional_  float number - longitude of the event happened if not provided the user default latitude will be used
+* trackableItemIds - _obrigatório_ - ARRAY DE ITENS até 64 caracteres numéricos ** IMPORTANTE ** PODERIA SER UM IUM (identificador médico exclusivo) OU UM AGGREGATION_ID / GROUP_ID (registrado anteriormente por meio do serviço de agregação)
+* info - _opcional_ - até 1024 alfanumérico - para ser usado em eventos que precisam de mais detalhes (ou seja, para qual médico a doação / amostra foi fornecida ou por que a remessa de agregação foi desativada)
+* timestamp - _obrigatório_  Unix epoch time EM SEGUNDOS (NÃO millisegundos)
+* timezoneOffset - _obrigatório_  signed integer
+* latitude - _opcional_  float number - latitude do evento acontece se não for fornecida a latitude padrão do usuário será usada
+* longitude - _opcional_  float number - longitude do evento acontece se não for fornecida a latitude padrão do usuário será usada
 
-#### message example
+#### exemplo de mensagem
 ```json
 {
 "code":1017,
@@ -332,19 +335,19 @@ create or update an aggregation with previously registered items
 }
 ```
 
-### cancel event
+### cancelamento de evento
 * url: */rest/2/event/cancel*
 * http method: *POST*
 
-### message body
+### corpo da mensagem
 
-* eventId - _mandatory_ - event identification previously registered, except registration and cancellation, that is the token received upon message completion.
-* clientUserInfo - _optional_ - up to 256 alpha numeric - should be used as an _"open"_ field, intended for security related information
-* info - _optional_ - up to 1024 alpha numeric - To be used for events that need further detail (i.e. to which physician the giveaway/sample was given to or why the aggregation shipment was disabled)
-* timestamp - _mandatory_  Unix epoch time IN SECONDS (NOT milliseconds)
-* timezoneOffset - _mandatory_  signed integer
+* eventId - _obrigatório_ - identificação do evento previamente registrado, exceto registro e cancelamento, ou seja, o token recebido na conclusão da mensagem.
+* clientUserInfo - _opcional_ - até 256 alfanumérico - deve ser usado como um campo _ "aberto" _, destinado a informações relacionadas à segurança
+* info - _opcional_ - até 1024 alfanumérico - para ser usado em eventos que precisam de mais detalhes (ou seja, para qual médico a doação / amostra foi fornecida ou por que a remessa de agregação foi desativada)
+* timestamp - _obrigatório_  Unix epoch time EM SEGUNDOS (NÃO milissegundos)
+* timezoneOffset - _obrigatório_  signed integer
 
-#### message example
+#### exemplo de mensagem
 ```json
 {
 "eventId":"000O3J2IA0FA",
@@ -355,7 +358,7 @@ create or update an aggregation with previously registered items
 }
 ```
 
-### events sync response structure
+### estrutura de eventos síncronas 
 
 * token - _sempre vem_ - é o código que identifica a requisição, serve para chamar o status service, caso o campo _httpStatus_ não venha no corpo, indicando que a resposta será assíncrona. Quando há erro de autenticação/autorização ou no formato da mensagem enviada, esse campo não vem.
 * httpStatus - _optional_ - a presença desse campo indica uma resposta síncrona. Se o valor for 200, o evento foi executado com sucesso, 400 erro de negócio detalhado nos campos _name_ e _number_, 300 checkin pendente do checkout correspondente, que será concluído assim que o checkout estiver OK.
@@ -365,7 +368,7 @@ create or update an aggregation with previously registered items
 * items - Não é obrigatório vir esse campo. Existem eventos que afetam vários TrackableItems, quando acontece algum erro, nesse campo vem a lista de Ids de itens problemáticos em relação ao erro indicado nos campos _name_ e _number_
 * errors - Também não vem sempre, só quando erro apresentado acima precisa ser decomposto. Esse campo é uma lista de objetos, onde cada objeto e composto pelos seguintes campos já apresentados acima: _httpStatus_, _number_, _name_ e _items_. Nas mesmas condições já descritas.
 
-### success message
+### mensagem de sucesso
 ```json
 {
   "token": "0000O5BQGJ0W",
@@ -435,7 +438,7 @@ create or update an aggregation with previously registered items
 * http method: *GET*
 
 
-#### Message response on success
+#### Mensagem de resposta de sucesso 
 ```json
 {
   "status": {
@@ -443,7 +446,7 @@ create or update an aggregation with previously registered items
   }
 }
 ```
-#### Message response on error
+#### mensagem de resposta de erro
 ```json
 {
   "status": {
@@ -464,13 +467,13 @@ create or update an aggregation with previously registered items
   }
 }
 ```
-### find checkout
+### encontrar checkout
 * url: */rest/2/search/event_report/checkout/{nf}*
 * http method: *GET*
 
 Consulta checkout através da nota fiscal.
 
-#### Message response on success
+#### Mensagem de resposta de sucesso
 ```json
 {
   "code": 4001,
@@ -575,7 +578,7 @@ Consulta checkout através da nota fiscal.
   }
 }
 ```
-#### Message response on error
+#### Mensagem de resposta de erro
 ```json
 {
   "number": 5038,
@@ -583,13 +586,13 @@ Consulta checkout através da nota fiscal.
   "httpCode": 404
 }
 ```
-### find aggregation
+### encontrar a agregação 
 * url: */rest/2/search/trackable_item/group/{agregacao}*
 * http method: *GET*
 
-Lista os filhos dada o número de uma agregação.
+Lista os filhos dado o número de uma agregação.
 
-#### Message response on success
+#### Mensagem de resposta de sucesso
 ```json
 {
   "current": [
@@ -1077,7 +1080,7 @@ Lista os filhos dada o número de uma agregação.
   "id": "00278960942000139044"
 }
 ```
-#### Message response on error
+#### Mensagem de resposta com erro
 ```json
 {
   "number": 5041,
