@@ -333,6 +333,7 @@ criar ou atualizar uma agregação com itens previamente registrados
 "docs": [{"type": "PO", "id": "36374343"}, {"type": "NF", "id": "89223.2323"}],
 "latitude":-22.9033175,
 "longitude":-43.177173599999996,
+"info": "motivo da finalizacao"
 }
 ```
 
@@ -353,7 +354,7 @@ criar ou atualizar uma agregação com itens previamente registrados
 {
 "eventId":"000O3J2IA0FA",
 "clientUserInfo":"wrong checkout registered",
-"info": "pallet detail 123"
+"info": "pallet detail 123",
 "timestamp":1604828336,
 "timezoneOffset":-3,
 }
