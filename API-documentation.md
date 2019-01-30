@@ -11,14 +11,13 @@
     2. [mensagem única de registro de item médico em lote](#mensagem-única-de-registro-de-item-médico-em-lote)
     3. [mensagem de registro de item médico em lote](#batch-medical-item-registration-message)
     4. [mensagem de agregação](#mensagem-de-agregação)
-    5. [mensagem de agregação e registro](#mensagem-de-agregação-e-registro)
-    6. [mensagem de transferência](#mensagem-de-transferência-checkout-ou-checkin)
-    7. [mensagem de finalização](#mensagem-de-fim-de-vida-retenção-de-qualidade-destruição-etc)
-    8. [cancelamento de evento](#cancelamento-de-evento)
-    9. [estrutura de eventos síncronos](#estrutura-de-eventos-síncronos)
-    10. [status service](#status-service)
-    11. [encontrar checkout](#encontrar-checkout)
-    12. [encontrar a agregação](#encontrar-a-agregação)
+    5. [mensagem de transferência](#mensagem-de-transferência-checkout-ou-checkin)
+    6. [mensagem de finalização](#mensagem-de-fim-de-vida-retenção-de-qualidade-destruição-etc)
+    7. [cancelamento de evento](#cancelamento-de-evento)
+    8. [estrutura de eventos síncronos](#estrutura-de-eventos-síncronos)
+    9. [status service](#status-service)
+    10. [encontrar checkout](#encontrar-checkout)
+    11. [encontrar a agregação](#encontrar-a-agregação)
 
 
 
