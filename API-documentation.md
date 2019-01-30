@@ -257,7 +257,7 @@ criar ou atualizar uma agregação com itens previamente registrados
 * latitude - _opcional_  float number - latitude do evento acontece se não for fornecida a latitude padrão do usuário será usada
 * longitude - _opcional_  float number - longitude do evento acontece se não for fornecida a latitude padrão do usuário será usada
 * unpack - _opcional boolean - usado somente para mensagens de check-in, se presente e verdadeiro fará com que as agregações no nível mais alto sejam desmontadas, significa que todos os itens ou agregações abaixo do nível mais alto serão desprovidos de pai 
-* docs - _obrigatório_ Um array de objetos de documento - deve ter pelo menos um documento de nota fiscal!
+* docs - _obrigatório_ Um array de objetos de documento - deve ter pelo menos um documento!
     * document object:
         * type 
             * NF  - NOTA FISCAL 
@@ -269,6 +269,8 @@ criar ou atualizar uma agregação com itens previamente registrados
             * DAV - DESPATCH ADVICE
             * RAV - RECEIVING ADVICE            
         * id - document identification number/code
+* checkNFContent - _opcional boolean default: true_ Caso esta propriedade seja `true` ao menos um `doc` do tipo `NF` é obrigatório e a nota deve ser enviada para o sistema, para que haja a validação do seu conteúdo com o checkin/checkout. caso seja `false`, o uso de um documento do tipo `NF` é opcional e mesmo que este documento seja enviado, não será necessário enviar uma nota para o sistema, pois seu conteúdo não será validado.
+* checkoutEventId - _opcional string - **somente checkin**_ caso seja de conhecimento do cliente, informar o `checkoutEventId` ajudará o sistema a encontrar o checkout correspondente, evitando assim, eventuais duplicidades.
 
 #### exemplo do corpo da mensagem
 ```json
