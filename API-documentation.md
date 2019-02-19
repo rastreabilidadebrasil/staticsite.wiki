@@ -268,7 +268,8 @@ criar ou atualizar uma agregação com itens previamente registrados
             * PDG - PEDIGREE
             * DAV - DESPATCH ADVICE
             * RAV - RECEIVING ADVICE            
-        * id - document identification number/code
+        * id - identificador de documento number/code
+        * key - chave da Nota Fiscal com 44 caracteres (Pode ser enviado no lugar do campo id)
 * checkNFContent - _opcional boolean default: true_ Caso esta propriedade seja `true` ao menos um `doc` do tipo `NF` é obrigatório e a nota deve ser enviada para o sistema, para que haja a validação do seu conteúdo com o checkin/checkout. caso seja `false`, o uso de um documento do tipo `NF` é opcional e mesmo que este documento seja enviado, não será necessário enviar uma nota para o sistema, pois seu conteúdo não será validado.
 * checkoutEventId - _opcional string - **somente checkin**_ caso seja de conhecimento do cliente, informar o `checkoutEventId` ajudará o sistema a encontrar o checkout correspondente, evitando assim, eventuais duplicidades.
 
