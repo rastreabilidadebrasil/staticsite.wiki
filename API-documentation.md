@@ -10,14 +10,16 @@
     1. [especificação de mensagem do cabeçalho](#Especificação-de-mensagem-do-cabeçalho)
     2. [mensagem única de registro de item médico em lote](#mensagem-única-de-registro-de-item-médico-em-lote)
     3. [mensagem de registro de item médico em lote](#batch-medical-item-registration-message)
-    4. [mensagem de agregação](#mensagem-de-agregação)
-    5. [mensagem de transferência](#mensagem-de-transferência-checkout-ou-checkin)
-    6. [mensagem de finalização](#mensagem-de-fim-de-vida-retenção-de-qualidade-destruição-etc)
-    7. [cancelamento de evento](#cancelamento-de-evento)
-    8. [estrutura de eventos síncronos](#estrutura-de-eventos-síncronos)
-    9. [status service](#status-service)
-    10. [encontrar checkout](#encontrar-checkout)
-    11. [encontrar a agregação](#encontrar-a-agregação)
+    4. [Evento de geração de seriais para produtos médicos](#Evento-de-geracao-de-seriais-para-produtos-medicos)
+    5. [Evento de geração de seriais para produtos genericos](#Evento-de-geracao-de-seriais-para-produtos-genericos)  
+    6. [mensagem de agregação](#mensagem-de-agregação)
+    7. [mensagem de transferência](#mensagem-de-transferência-checkout-ou-checkin)
+    8. [mensagem de finalização](#mensagem-de-fim-de-vida-retenção-de-qualidade-destruição-etc)
+    9. [cancelamento de evento](#cancelamento-de-evento)
+    10. [estrutura de eventos síncronos](#estrutura-de-eventos-síncronos)
+    11. [status service](#status-service)
+    12. [encontrar checkout](#encontrar-checkout)
+    13. [encontrar a agregação](#encontrar-a-agregação)
 
 
 
@@ -183,6 +185,74 @@ Todas as mensagens da API devem ter os seguintes campos de cabeçalho
 "isFreeSample": false,
 }
 ```
+### Evento de geração de seriais para produtos médicos
+* url: *rest/2/event/medical_item/registration/serials*
+* http method: *POST*
+
+#### corpo da mensagem
+* gtin - _obrigatório_ - até 14 dígitos 
+* anvisaNumber - _obrigatório_ - 13 elementos numéricos
+* batchCode - _obrigatório_ - até 20 elementos alfa númericos (maiúsculas)
+* productionDate - _opcional_ - formato MMYY  
+* expirationDate - _obrigatório_ - format MMYY 
+* timestamp - _obrigatório_ - Unix Timestamp
+* timezoneOffset - _obrigatório_ - signed integer
+* quantity - _obrigatório_ - integer maior que 0 e não pode utrapassar 25 mil
+
+
+#### exemplo de corpo da mensagem
+```json
+{
+"gtin":"12345678901234",
+"anvisaNumber":"1234567890123",
+"batchCode":"AHF74634",
+"productionDate":"0114",
+"expirationDate":"1014",
+"timestamp":1404836728,
+"timezoneOffset": -3,
+"quantity":7,
+}
+```
+
+### Evento de geração de seriais para produtos genericos
+* url: *rest/2/event/medical_item/registration/serials*
+* http method: *POST*
+
+#### corpo da mensagem
+* gtin - _obrigatório_ - até 14 dígitos 
+* identifierType - _obrigatório_ - Integer - 5 código de produto não médico 
+* identifierId - _obrigatório_ -  String - mínimo 3 caracteres e somente valores numéricos
+* presentationType - _obrigatório_ Integer - 1 para GTIN 14 / 2 para GTIN 7 
+* presentationId - _obrigatório_ - String - mínimo 3 e máximo 14 e somente valores numéricos
+* batchCode - _obrigatório_ - até 20 elementos alfa númericos (maiúsculas)
+* productionDate - _opcional_ - formato MMYY  
+* expirationDate - _obrigatório_ - format MMYY 
+* timestamp - _obrigatório_ - Unix Timestamp
+* timezoneOffset - _obrigatório_ - signed integer
+* quantity - _obrigatório_ - integer maior que 0 e não pode utrapassar 25 mil
+
+
+#### exemplo de corpo da mensagem
+```json
+{
+"gtin":"12345678901234",
+"identifierId": “1756235478945”,
+"identifierType": 1,
+"presentationId": “07899784562103",
+"presentationType": 1,
+"batchCode":"AHF74634",
+"productionDate":"0114",
+"expirationDate":"1014",
+"timestamp":1404836728,
+"timezoneOffset": -3,
+"quantity":7,
+}
+
+
+
+
+
+
 
 ### mensagem de agregação 
 criar ou atualizar uma agregação com itens previamente registrados
