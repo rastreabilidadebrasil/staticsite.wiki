@@ -201,6 +201,7 @@ Todas as mensagens da API devem ter os seguintes campos de cabeçalho
 
 
 #### exemplo de corpo da mensagem
+
 ```json
 {
 "gtin":"12345678901234",
@@ -213,6 +214,7 @@ Todas as mensagens da API devem ter os seguintes campos de cabeçalho
 "quantity":7,
 }
 ```
+
 
 ### Evento de geração de seriais para produtos genericos
 * url: *rest/2/event/medical_item/registration/serials*
@@ -236,9 +238,9 @@ Todas as mensagens da API devem ter os seguintes campos de cabeçalho
 ```json
 {
 "gtin":"12345678901234",
-"identifierId": “1756235478945”,
+"identifierId": "1756235478945",
 "identifierType": 1,
-"presentationId": “07899784562103",
+"presentationId": "07899784562103",
 "presentationType": 1,
 "batchCode":"AHF74634",
 "productionDate":"0114",
@@ -247,12 +249,7 @@ Todas as mensagens da API devem ter os seguintes campos de cabeçalho
 "timezoneOffset": -3,
 "quantity":7,
 }
-
-
-
-
-
-
+```
 
 ### mensagem de agregação 
 criar ou atualizar uma agregação com itens previamente registrados
